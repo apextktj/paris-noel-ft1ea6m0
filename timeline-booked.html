@@ -1,0 +1,166 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paris timeline: booked and fixed</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@600;700&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#edf0f5;--card:#fff;--ink:#15233b;--muted:#56647c;--line:#d3dae6;--plaque:#1b3f8b;--edge:#2e7d5b;
+--gold:#b86a12;--ok:#17693f;--okbg:#dff3e7;--warn:#7d5400;--warnbg:#fbefcf;--tile:#e3e8f1;
+--display:"Archivo Narrow","Arial Narrow","Helvetica Neue",Arial,sans-serif;--body:"Figtree",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--paper:#0e1524;--card:#172238;--ink:#e9eef7;--muted:#9eabc2;--line:#2b3a57;--plaque:#2450ad;--edge:#3f9a73;
+--gold:#f0a94a;--ok:#7fdcaa;--okbg:#143524;--warn:#f3cf74;--warnbg:#3a2e0c;--tile:#22304b;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 var(--body)}
+.wrap{max-width:760px;margin:0 auto;padding:0 14px 48px}
+header.top{padding:22px 0 8px}
+h1{font:700 34px/1.05 var(--display);margin:0 0 4px;letter-spacing:.2px}
+.sub{color:var(--muted);margin:0 0 12px}
+.switch{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--card);margin-bottom:10px}
+.switch a,.switch span{padding:7px 14px;font-weight:600;font-size:14px;text-decoration:none;color:var(--ink)}
+.switch span{background:var(--plaque);color:#fff}
+.legend{display:flex;flex-wrap:wrap;gap:8px;font-size:13px;color:var(--muted);margin:2px 0 4px}
+nav.days{position:sticky;top:0;z-index:5;background:var(--paper);display:flex;gap:6px;overflow-x:auto;padding:10px 0;border-bottom:1px solid var(--line);scrollbar-width:none}
+nav.days a{flex:0 0 auto;text-align:center;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:5px 9px;min-width:50px}
+nav.days b{display:block;font:700 20px/1 var(--display)}
+nav.days small{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+section.day{margin-top:26px;scroll-margin-top:76px}
+.hero{display:block;width:100%;aspect-ratio:16/7;object-fit:cover;border-radius:12px 12px 0 0;background:var(--line)}
+.plaque{background:var(--plaque);color:#fff;border:3px solid var(--edge);border-radius:12px;padding:12px 16px}
+.hero+.plaque{border-radius:0 0 12px 12px;border-top:0}
+.plaque .when{font-size:13px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;opacity:.85}
+.plaque h2{font:700 28px/1.1 var(--display);margin:2px 0 0}
+.lede{color:var(--muted);margin:10px 2px 6px;font-size:15px}
+ol.tl{list-style:none;margin:14px 0 0;padding:0;position:relative}
+ol.tl:before{content:"";position:absolute;left:83px;top:6px;bottom:6px;width:3px;background:var(--line);border-radius:2px}
+.ev{display:grid;grid-template-columns:70px 28px minmax(0,1fr);gap:0 0;align-items:start;margin:0 0 10px;break-inside:avoid}
+.t{font:700 17px/1.15 var(--display);text-align:right;padding:16px 8px 0 0;font-variant-numeric:tabular-nums}
+.t small{display:block;font:600 12px var(--body);color:var(--muted)}
+.dot{width:15px;height:15px;border-radius:50%;background:var(--card);border:3px solid var(--muted);margin:19px 0 0 5px;position:relative;z-index:1}
+.ev.booked .dot{background:var(--ok);border-color:var(--ok)}
+.ev.fixed .dot{background:var(--gold);border-color:var(--gold)}
+.card{display:flex;gap:12px;min-width:0;overflow-wrap:anywhere;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;min-height:84px}
+.ev.booked .card{border-left:5px solid var(--ok)}
+.ev.fixed .card{border-left:5px solid var(--gold)}
+.pic{flex:0 0 88px;width:88px;height:88px;border-radius:9px;object-fit:cover;background:var(--tile)}
+.tile{flex:0 0 88px;width:88px;height:88px;border-radius:9px;background:var(--tile);display:grid;place-items:center;color:var(--plaque)}
+.tile svg{width:38px;height:38px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.txt{min-width:0}
+.name{font-weight:700;font-size:17px;line-height:1.2}
+.where{font-size:13px;color:var(--muted);margin-top:2px}
+.note{font-size:14px;margin-top:4px}
+.badge{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;padding:2px 8px;border-radius:999px;margin-top:6px}
+.badge.ok{background:var(--okbg);color:var(--ok)}
+.badge.fx{background:var(--warnbg);color:var(--warn)}
+.empty{color:var(--muted);font-style:italic;margin:12px 2px}
+footer{margin-top:36px;font-size:12px;color:var(--muted)}
+footer li{margin-bottom:2px}
+@media (max-width:480px){ol.tl:before{left:63px}.ev{grid-template-columns:52px 24px minmax(0,1fr)}.t{font-size:15px;padding-right:6px}.dot{margin-left:4px}
+.pic,.tile{flex-basis:68px;width:68px;height:68px}.name{font-size:16px}h1{font-size:28px}}
+@media print{nav.days,.switch{display:none}body{background:#fff}section.day{break-before:page}section.day:first-of-type{break-before:auto}.card{border-color:#bbb}}
+</style></head><body><div class="wrap">
+<header class="top"><h1>Paris, Dec 20 to 30</h1>
+<p class="sub">Only what's booked or has a set time. Be there, on time.</p>
+<div class="switch"><a href="timeline.html">Everything</a><span>Booked and fixed</span></div>
+<div class="legend"><span><b style="color:var(--ok)">&#9679;</b> Booked</span><span><b style="color:var(--gold)">&#9679;</b> Set time or tickets</span></div></header>
+<nav class="days" aria-label="Days">
+<a href="#d2026-12-20"><small>Sun</small><b>20</b></a>
+<a href="#d2026-12-21"><small>Mon</small><b>21</b></a>
+<a href="#d2026-12-22"><small>Tue</small><b>22</b></a>
+<a href="#d2026-12-23"><small>Wed</small><b>23</b></a>
+<a href="#d2026-12-24"><small>Thu</small><b>24</b></a>
+<a href="#d2026-12-25"><small>Fri</small><b>25</b></a>
+<a href="#d2026-12-26"><small>Sat</small><b>26</b></a>
+<a href="#d2026-12-27"><small>Sun</small><b>27</b></a>
+<a href="#d2026-12-28"><small>Mon</small><b>28</b></a>
+<a href="#d2026-12-29"><small>Tue</small><b>29</b></a>
+<a href="#d2026-12-30"><small>Wed</small><b>30</b></a>
+</nav>
+<section class="day" id="d2026-12-20">
+<img class="hero" src="img/day-2026-12-20.jpg" alt="" loading="lazy">
+<div class="plaque"><div class="when">Sunday, Dec 20 &middot; Tampa</div><h2>Wheels up</h2></div>
+<ol class="tl">
+<li class="ev fixed"><div class="t">2:00<small>PM</small></div><div class="dot"></div><div class="card"><div class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 13.5 21 6l-2.6 4.2L10 14l-1 5-2-.3.2-4.2-4.7-1Z"/></svg></div><div class="txt"><div class="name">Leave for Tampa airport</div><div class="note">Dad will set the exact time, and Dad&#x27;s exact time is always earlier than you think is reasonable.</div><span class="badge fx">Fixed time</span></div></div></li>
+<li class="ev fixed"><div class="t">5:00<small>PM</small></div><div class="dot"></div><div class="card"><div class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 13.5 21 6l-2.6 4.2L10 14l-1 5-2-.3.2-4.2-4.7-1Z"/></svg></div><div class="txt"><div class="name">Tampa to Amsterdam, then 4h25 at Schiphol</div><div class="note">Delta DL0236 to Amsterdam.</div><span class="badge fx">Fixed time</span></div></div></li>
+</ol></section>
+<section class="day" id="d2026-12-21">
+<img class="hero" src="img/day-2026-12-21.jpg" alt="" loading="lazy">
+<div class="plaque"><div class="when">Monday, Dec 21 &middot; Amsterdam to the Marais</div><h2>Bonjour, Paris</h2></div>
+<ol class="tl">
+<li class="ev fixed"><div class="t">8:00<small>AM</small></div><div class="dot"></div><div class="card"><div class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 13.5 21 6l-2.6 4.2L10 14l-1 5-2-.3.2-4.2-4.7-1Z"/></svg></div><div class="txt"><div class="name">Land in Amsterdam</div><div class="note">Passport control is here, with a photo and fingerprints for the new EU border system.</div><span class="badge fx">Fixed time</span></div></div></li>
+<li class="ev fixed"><div class="t">12:25<small>PM</small></div><div class="dot"></div><div class="card"><div class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 13.5 21 6l-2.6 4.2L10 14l-1 5-2-.3.2-4.2-4.7-1Z"/></svg></div><div class="txt"><div class="name">Amsterdam to Paris CDG</div><div class="note">A quick hop on KLM.</div><span class="badge fx">Fixed time</span></div></div></li>
+<li class="ev fixed"><div class="t">2:20<small>PM</small></div><div class="dot"></div><div class="card"><div class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11l4 4h3v5h-2a2 2 0 0 1-4 0H9a2 2 0 0 1-4 0H3Z"/></svg></div><div class="txt"><div class="name">CDG airport to the apartment by République</div><div class="note">Van to the apartment.</div><span class="badge fx">Fixed time</span></div></div></li>
+<li class="ev fixed"><div class="t">4:00<small>PM</small></div><div class="dot"></div><div class="card"><div class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7M5 10v10h14V10"/></svg></div><div class="txt"><div class="name">Check in at the apartment</div><div class="note">19 Rue Béranger.</div><span class="badge fx">Fixed time</span></div></div></li>
+<li class="ev booked"><div class="t">5:30<small>PM</small></div><div class="dot"></div><div class="card"><img class="pic" src="img/bouillon-republique.jpg" alt="" loading="lazy"><div class="txt"><div class="name">Bouillon Republique</div><div class="where">39 boulevard du Temple, 75003 Paris, 3rd arr.</div><div class="note">Mom booked six of us at 5:30, the last table they had that night.</div><span class="badge ok">Booked</span></div></div></li>
+</ol></section>
+<section class="day" id="d2026-12-22">
+<div class="plaque"><div class="when">Tuesday, Dec 22 &middot; Our neighborhood</div><h2>The Haut Marais</h2></div>
+<ol class="tl">
+<li class="ev fixed"><div class="t">10:00<small>AM</small></div><div class="dot"></div><div class="card"><img class="pic" src="img/wish-catacombs.jpg" alt="" loading="lazy"><div class="txt"><div class="name">Paris Catacombs (Les Catacombes de Paris)</div><div class="where">14th arr.</div><div class="note">Tunnels under the city lined with the bones of six million Parisians.</div><span class="badge fx">Tickets on sale Dec 15</span></div></div></li>
+<li class="ev booked"><div class="t">1:00<small>PM</small></div><div class="dot"></div><div class="card"><div class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M16 3c-2 1-3 4-3 7h3v11"/></svg></div><div class="txt"><div class="name">Fat Belly</div><div class="where">57 rue Charlot, 75003 Paris, 3rd arr.</div><div class="note">Reserved for six.</div><span class="badge ok">Booked</span></div></div></li>
+</ol></section>
+<section class="day" id="d2026-12-23">
+<div class="plaque"><div class="when">Wednesday, Dec 23 &middot; To be decided</div><h2>Wild card day</h2></div>
+<ol class="tl">
+<li class="ev fixed"><div class="t">All day</div><div class="dot"></div><div class="card"><div class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/></svg></div><div class="txt"><div class="name">Plan coming</div><div class="note">Disneyland or more Paris.</div><span class="badge fx">Fixed time</span></div></div></li>
+</ol></section>
+<section class="day" id="d2026-12-24">
+<img class="hero" src="img/day-2026-12-24.jpg" alt="" loading="lazy">
+<div class="plaque"><div class="when">Thursday, Dec 24 &middot; Porte Maillot and the 8th</div><h2>Christmas Eve</h2></div>
+<ol class="tl">
+<li class="ev booked"><div class="t">10:30<small>AM</small></div><div class="dot"></div><div class="card"><img class="pic" src="img/wish-palais-garnier.jpg" alt="" loading="lazy"><div class="txt"><div class="name">Palais Garnier (Paris Opera House)</div><div class="where">Place de l&#x27;Opéra, 75009 Paris, 9th arr.</div><div class="note">Bucket list: the opera house from The Phantom of the Opera.</div><span class="badge ok">Booked</span></div></div></li>
+<li class="ev fixed"><div class="t">1:45<small>PM</small></div><div class="dot"></div><div class="card"><div class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></div><div class="txt"><div class="name">Leave for the ballet</div><div class="note">Uber to Porte Maillot, about 25 minutes in Christmas Eve traffic, or the Metro.</div><span class="badge fx">Fixed time</span></div></div></li>
+<li class="ev booked"><div class="t">3:00<small>PM</small></div><div class="dot"></div><div class="card"><div class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/></svg></div><div class="txt"><div class="name">The Nutcracker (Casse-Noisette), Ballet and Orchestra</div><div class="where">Palais des Congrès de Paris, 2 Place de la Porte Maillot, 75017 Paris, 17th arr.</div><div class="note">Tickets bought: six seats together in row V, in the best section.</div><span class="badge ok">Booked</span></div></div></li>
+<li class="ev booked"><div class="t">8:00<small>PM</small></div><div class="dot"></div><div class="card"><div class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M16 3c-2 1-3 4-3 7h3v11"/></svg></div><div class="txt"><div class="name">Café Gisèle</div><div class="where">68 Boulevard Saint-Germain, 75005 Paris, 5th arr.</div><div class="note">Christmas Eve dinner in the Latin Quarter, five minutes from Notre-Dame.</div><span class="badge ok">Booked</span></div></div></li>
+</ol></section>
+<section class="day" id="d2026-12-25">
+<img class="hero" src="img/day-2026-12-25.jpg" alt="" loading="lazy">
+<div class="plaque"><div class="when">Friday, Dec 25 &middot; The Seine and the lights</div><h2>Joyeux Noël</h2></div>
+<ol class="tl">
+<li class="ev fixed"><div class="t">7:30<small>PM</small></div><div class="dot"></div><div class="card"><div class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></div><div class="txt"><div class="name">Leave for dinner</div><div class="note">Uber to Place Vendôme, about 20 minutes, or the Metro, about 25.</div><span class="badge fx">Fixed time</span></div></div></li>
+<li class="ev booked"><div class="t">9:00<small>PM</small></div><div class="dot"></div><div class="card"><div class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M16 3c-2 1-3 4-3 7h3v11"/></svg></div><div class="txt"><div class="name">Pink Mamma</div><div class="where">20 bis rue de Douai, 75009 Paris, 9th arr.</div><div class="note">Christmas dinner, Italian style: four floors of plants, pink lights and truffle pasta.</div><span class="badge ok">Booked</span></div></div></li>
+</ol></section>
+<section class="day" id="d2026-12-26">
+<img class="hero" src="img/day-2026-12-26.jpg" alt="" loading="lazy">
+<div class="plaque"><div class="when">Saturday, Dec 26 &middot; Moving day</div><h2>Dior and the grand stores</h2></div>
+<ol class="tl">
+<li class="ev fixed"><div class="t">10:15<small>AM</small></div><div class="dot"></div><div class="card"><div class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11l4 4h3v5h-2a2 2 0 0 1-4 0H9a2 2 0 0 1-4 0H3Z"/></svg></div><div class="txt"><div class="name">Moving from République to the Courtyard Gare de Lyon</div><div class="note">Van to the hotel.</div><span class="badge fx">Fixed time</span></div></div></li>
+<li class="ev booked"><div class="t">12:00<small>PM</small></div><div class="dot"></div><div class="card"><div class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/></svg></div><div class="txt"><div class="name">Jellycat Pâtisserie at Galeries Lafayette Haussmann</div><div class="where">9th arr.</div><div class="note">Bucket list: a pastry shop where every pastry is a stuffed animal and the staff &quot;bake&quot; it for you.</div><span class="badge ok">Booked</span></div></div></li>
+<li class="ev fixed"><div class="t">3:00<small>PM</small></div><div class="dot"></div><div class="card"><div class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/></svg></div><div class="txt"><div class="name">La Galerie Dior</div><div class="where">11 Rue François 1er, 75008 Paris, 8th arr.</div><div class="note">A staircase lined with thousands of tiny dresses and bags.</div><span class="badge fx">Same-day tickets</span></div></div></li>
+<li class="ev booked"><div class="t">7:00<small>PM</small></div><div class="dot"></div><div class="card"><div class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M16 3c-2 1-3 4-3 7h3v11"/></svg></div><div class="txt"><div class="name">Maison de la Truffe (Madeleine)</div><div class="where">19 Place de la Madeleine, 75008 Paris, 8th arr.</div><div class="note">Mom and Dad&#x27;s date night: a truffle dinner at the Madeleine.</div><span class="badge ok">Booked</span></div></div></li>
+</ol></section>
+<section class="day" id="d2026-12-27">
+<img class="hero" src="img/day-2026-12-27.jpg" alt="" loading="lazy">
+<div class="plaque"><div class="when">Sunday, Dec 27 &middot; Day trip by RER C</div><h2>Versailles</h2></div>
+<ol class="tl">
+<li class="ev fixed"><div class="t">9:15<small>AM</small></div><div class="dot"></div><div class="card"><div class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></div><div class="txt"><div class="name">Leave for Versailles</div><div class="note">Uber, about 40 minutes straight to the gates, or RER C to Versailles Château Rive Gauche, about 45 minutes plus a 10 minute walk.</div><span class="badge fx">Fixed time</span></div></div></li>
+<li class="ev booked"><div class="t">10:30<small>AM</small></div><div class="dot"></div><div class="card"><img class="pic" src="img/chateau-de-versailles.jpg" alt="" loading="lazy"><div class="txt"><div class="name">Palace of Versailles</div><div class="where">Place d&#x27;Armes, 78000 Versailles</div><div class="note">Mom booked our 10:30 AM entry, the earliest slot left.</div><span class="badge ok">Booked</span></div></div></li>
+</ol></section>
+<section class="day" id="d2026-12-28">
+<img class="hero" src="img/day-2026-12-28.jpg" alt="" loading="lazy">
+<div class="plaque"><div class="when">Monday, Dec 28 &middot; The big day</div><h2>Ramen, Mona Lisa and a boat</h2></div>
+<ol class="tl">
+<li class="ev fixed"><div class="t">11:30<small>AM</small></div><div class="dot"></div><div class="card"><div class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></div><div class="txt"><div class="name">Leave the hotel, dressed for dinner</div><div class="note">We won&#x27;t be back until after the boat, so wear the dinner clothes now: no shorts, no flip-flops, no sportswear, and shoes you can walk in all...</div><span class="badge fx">Fixed time</span></div></div></li>
+<li class="ev fixed"><div class="t">3:45<small>PM</small></div><div class="dot"></div><div class="card"><div class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/></svg></div><div class="txt"><div class="name">Meet our Louvre guide</div><div class="note">Meet at the Arc de Triomphe du Carrousel, the small pink arch between the Tuileries and the glass pyramid, a two minute walk from the market.</div><span class="badge fx">Fixed time</span></div></div></li>
+<li class="ev booked"><div class="t">4:00<small>PM</small></div><div class="dot"></div><div class="card"><img class="pic" src="img/musee-du-louvre.jpg" alt="" loading="lazy"><div class="txt"><div class="name">Musée du Louvre</div><div class="where">1st arr.</div><div class="note">Mom booked a semi-private tour of the masterpieces, 4:00 to 6:30 PM, with a small group and a guide.</div><span class="badge ok">Booked</span></div></div></li>
+<li class="ev fixed"><div class="t">6:30<small>PM</small></div><div class="dot"></div><div class="card"><div class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></div><div class="txt"><div class="name">Straight to the boat</div><div class="note">Uber to the foot of the Eiffel Tower, about 25 minutes in evening traffic.</div><span class="badge fx">Fixed time</span></div></div></li>
+<li class="ev booked"><div class="t">8:30<small>PM</small></div><div class="dot"></div><div class="card"><div class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/></svg></div><div class="txt"><div class="name">Bateaux Parisiens dinner cruise</div><div class="where">7th arr.</div><div class="note">Mom booked the Premier service, the tables up front by the windows.</div><span class="badge ok">Booked</span></div></div></li>
+</ol></section>
+<section class="day" id="d2026-12-29">
+<img class="hero" src="img/day-2026-12-29.jpg" alt="" loading="lazy">
+<div class="plaque"><div class="when">Tuesday, Dec 29 &middot; Orsay, vintage and Bofinger</div><h2>Last day</h2></div>
+<ol class="tl">
+<li class="ev fixed"><div class="t">10:30<small>AM</small></div><div class="dot"></div><div class="card"><img class="pic" src="img/musee-d-orsay.jpg" alt="" loading="lazy"><div class="txt"><div class="name">Musée d&#x27;Orsay</div><div class="where">Esplanade Valéry Giscard d&#x27;Estaing, 75007 Paris, 7th arr.</div><div class="note">Monet, Van Gogh and a giant clock you can look through at the city.</div><span class="badge fx">Mom is booking</span></div></div></li>
+<li class="ev booked"><div class="t">7:00<small>PM</small></div><div class="dot"></div><div class="card"><div class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M16 3c-2 1-3 4-3 7h3v11"/></svg></div><div class="txt"><div class="name">Bofinger</div><div class="where">5-7 Rue de la Bastille, 75004 Paris, 4th arr.</div><div class="note">Our last meal in Paris, at the oldest brasserie in the city, under a stained-glass dome.</div><span class="badge ok">Booked</span></div></div></li>
+</ol></section>
+<section class="day" id="d2026-12-30">
+<div class="plaque"><div class="when">Wednesday, Dec 30 &middot; Paris to Tampa</div><h2>Home</h2></div>
+<ol class="tl">
+<li class="ev fixed"><div class="t">4:30<small>AM</small></div><div class="dot"></div><div class="card"><div class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7M5 10v10h14V10"/></svg></div><div class="txt"><div class="name">Wake up</div><div class="note">Yes, really.</div><span class="badge fx">Fixed time</span></div></div></li>
+<li class="ev fixed"><div class="t">5:15<small>AM</small></div><div class="dot"></div><div class="card"><div class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11l4 4h3v5h-2a2 2 0 0 1-4 0H9a2 2 0 0 1-4 0H3Z"/></svg></div><div class="txt"><div class="name">Hotel to CDG for the 9:10 AM flight home</div><div class="note">Van to the airport.</div><span class="badge fx">Fixed time</span></div></div></li>
+<li class="ev fixed"><div class="t">9:10<small>AM</small></div><div class="dot"></div><div class="card"><div class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 13.5 21 6l-2.6 4.2L10 14l-1 5-2-.3.2-4.2-4.7-1Z"/></svg></div><div class="txt"><div class="name">Delta DL0083 to Atlanta</div><div class="note">Terminal 2E.</div><span class="badge fx">Fixed time</span></div></div></li>
+<li class="ev fixed"><div class="t">3:45<small>PM</small></div><div class="dot"></div><div class="card"><div class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 13.5 21 6l-2.6 4.2L10 14l-1 5-2-.3.2-4.2-4.7-1Z"/></svg></div><div class="txt"><div class="name">Delta DL2357 to Tampa</div><div class="note">Lands 5:15 PM.</div><span class="badge fx">Fixed time</span></div></div></li>
+</ol></section>
+<footer><p>Plans can change. The main trip page has the details, links and tips for every stop.</p>
+<p>Photos:</p><ul><li>4300streetcar, CC BY 4.0, Wikimedia Commons</li><li>Benh LIEU SONG, CC BY-SA 3.0, Wikimedia Commons</li><li>Benh LIEU SONG, Public domain, Wikimedia Commons</li><li>Brejnev, CC0, Wikimedia Commons</li><li>DXR, CC BY-SA 3.0, Wikimedia Commons</li><li>Diego Delso, CC BY-SA 4.0, Wikimedia Commons</li><li>GFreihalter, CC BY-SA 4.0, Wikimedia Commons</li><li>Groume, CC BY-SA 2.0, Wikimedia Commons</li><li>Gryffindor, Public domain, Wikimedia Commons</li><li>Hteink.min, CC-BY-SA-3.0, Wikimedia Commons</li><li>Myrabella, CC BY-SA 3.0, Wikimedia Commons</li><li>ToucanWings, CC BY-SA 3.0, Wikimedia Commons</li><li>Unknown author, CC BY-SA 3.0, Wikimedia Commons</li></ul>
+</footer></div></body></html>
