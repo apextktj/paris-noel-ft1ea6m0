@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Paris</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--me:#2f6fde;--paper:#fff7ee;--card:#fff;--ink:#1d2340;--muted:#5d6584;--line:#eadfce;--gold:#e0a21b;--ok:#17834c;
+--fun:"Baloo 2","Trebuchet MS",system-ui,sans-serif;--body:"Figtree",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--paper:#14162a;--card:#1f2340;--ink:#f1f2fa;--muted:#a9aecb;--line:#323760;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 var(--body)}
+.wrap{max-width:640px;margin:0 auto;padding:0 14px 60px}
+h1,h2,h3{font-family:var(--fun);line-height:1.05;margin:0}
+button{font:inherit;cursor:pointer}
+/* picker */
+.pick{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:30px 0}
+.pick h1{font-size:44px;text-align:center}
+.pick p{text-align:center;color:var(--muted);margin:6px 0 22px}
+.names{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.names button{border:0;border-radius:20px;color:#fff;padding:22px 10px;font:800 30px/1 var(--fun);box-shadow:0 6px 0 rgba(0,0,0,.18);transition:transform .1s}
+.names button:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.names .grown{grid-column:span 1;font-size:20px;padding:12px;opacity:.85}
+/* top */
+.top{background:var(--me);color:#fff;border-radius:0 0 26px 26px;padding:48px 18px 22px;margin:0 -14px 16px;position:relative;overflow:hidden}
+.top:after{content:"";position:absolute;right:-30px;top:-30px;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,.12)}
+.hi{font-size:40px}
+.switch{position:absolute;right:14px;top:14px;z-index:1;background:rgba(255,255,255,.2);border:0;color:#fff;border-radius:999px;padding:5px 12px;font-size:13px;font-weight:700}
+.count{display:flex;gap:8px;margin-top:14px}
+.count div{background:rgba(255,255,255,.18);border-radius:14px;padding:8px 0;flex:1;text-align:center}
+.count b{display:block;font:800 30px/1 var(--fun)}
+.count small{font-size:11px;text-transform:uppercase;letter-spacing:.6px;opacity:.9}
+.status{margin-top:10px;font-weight:600}
+/* tabs */
+.tabs{display:flex;gap:6px;position:sticky;top:0;z-index:5;background:var(--paper);padding:8px 0}
+.tabs button{flex:1;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:8px 4px;font:700 15px var(--fun)}
+.tabs button[aria-pressed=true]{background:var(--me);border-color:var(--me);color:#fff}
+.box{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:16px;margin:12px 0}
+.box h2{font-size:26px;margin-bottom:8px}
+.label{font:800 13px var(--body);text-transform:uppercase;letter-spacing:.8px;color:var(--me);margin-bottom:4px}
+.seat{display:flex;align-items:center;gap:14px}
+.seat .num{font:800 46px/1 var(--fun);color:var(--me)}
+.mine li{margin:6px 0}
+.phrase .fr{font:800 32px/1.05 var(--fun);color:var(--me)}
+.phrase .say{font-weight:700;margin-top:4px}
+.phrase .en{color:var(--muted)}
+.chk{display:flex;gap:10px;align-items:flex-start;margin-top:10px}
+.chk input{width:24px;height:24px;accent-color:var(--me);flex:0 0 auto}
+/* days */
+.chips{display:flex;gap:6px;overflow-x:auto;padding:4px 0 8px;scrollbar-width:none}
+.chips button{flex:0 0 auto;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:4px 10px;min-width:54px;text-align:center}
+.chips button b{display:block;font:800 22px/1 var(--fun)}
+.chips button small{font-size:11px;text-transform:uppercase;color:var(--muted)}
+.chips button[aria-pressed=true]{background:var(--me);border-color:var(--me);color:#fff}
+.chips button[aria-pressed=true] small{color:#fff}
+.chips button.today{box-shadow:0 0 0 3px var(--gold) inset}
+.dayhead{border-radius:20px;overflow:hidden;background:var(--me);color:#fff;margin-top:6px}
+.dayhead img{display:block;width:100%;aspect-ratio:16/8;object-fit:cover}
+.dayhead div{padding:12px 16px}
+.dayhead small{font-weight:700;text-transform:uppercase;letter-spacing:.6px;opacity:.9}
+.dayhead h2{font-size:30px}
+.lede{color:var(--muted);margin:10px 2px}
+.ev{display:flex;gap:12px;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:10px;margin:10px 0;align-items:flex-start}
+.ev.yours{border-color:var(--me);box-shadow:0 0 0 3px color-mix(in srgb,var(--me) 25%,transparent)}
+.ev.past{opacity:.55}
+.ev.now{border-color:var(--gold);box-shadow:0 0 0 3px color-mix(in srgb,var(--gold) 35%,transparent)}
+.ev .pic,.ev .tile{flex:0 0 74px;width:74px;height:74px;border-radius:14px;object-fit:cover;background:color-mix(in srgb,var(--me) 14%,var(--card))}
+.ev .tile{display:grid;place-items:center;color:var(--me)}
+.ev .tile svg{width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ev .t{font:800 16px var(--fun);color:var(--me)}
+.ev .n{font-weight:700;font-size:17px;line-height:1.2}
+.ev .w{font-size:13px;color:var(--muted)}
+.ev .note{font-size:14px;margin-top:3px}
+.tag{display:inline-block;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;border-radius:999px;padding:2px 8px;margin:5px 4px 0 0}
+.tag.b{background:#dcf3e5;color:#11663b}.tag.f{background:#fbefcf;color:#7d5400}.tag.y{background:var(--me);color:#fff}
+.nextup .ev{margin:0}
+/* bingo */
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+.sq{aspect-ratio:1;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;font-size:11px;line-height:1.15;padding:3px;display:flex;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden}
+.sq.on{background:var(--me);border-color:var(--me);color:#fff;font-weight:700}
+.sq.on:after{content:"\2605";position:absolute;right:3px;top:0;font-size:12px}
+.sq.free{background:var(--gold);border-color:var(--gold);color:#3b2a00;font-weight:800}
+.score{font:800 22px var(--fun);margin:10px 0 0}
+.bingo{display:none;text-align:center;font:800 54px/1 var(--fun);color:var(--me);margin:8px 0}
+.bingo.show{display:block;animation:pop .5s ease}
+@keyframes pop{0%{transform:scale(.3)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:50}
+.confetti i{position:absolute;top:-12px;width:9px;height:14px;border-radius:2px;animation:fall 2.2s linear forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+footer{margin-top:30px;font-size:12px;color:var(--muted)}
+.links a{color:var(--me);font-weight:700}
+@media (prefers-reduced-motion:reduce){.bingo.show,.confetti i{animation:none}}
+</style></head>
+<body><div class="wrap" id="app"></div>
+<script>
+var D = {"people": [{"id": "madison", "name": "Madison", "color": "#d23f78", "kid": true}, {"id": "pearce", "name": "Pearce", "color": "#2f6fde", "kid": true}, {"id": "harper", "name": "Harper", "color": "#8a4fd8", "kid": true}, {"id": "royce", "name": "Royce", "color": "#178a5e", "kid": true}, {"id": "sarah", "name": "Mom", "color": "#c06a10", "kid": false}, {"id": "tj", "name": "Dad", "color": "#3d5577", "kid": false}], "days": [{"date": "2026-12-20", "dow": "Sunday", "short": "Sun", "num": 20, "mon": "Dec", "title": "Wheels up", "area": "Tampa", "summary": "We leave Florida in shorts weather and land in coat weather. Eat the plane dinner, watch one movie, then sleep. The kid who stays up for four movies is the kid who face-plants into a croissant tomorrow.", "hero": "img/day-2026-12-20.jpg", "events": [{"time": "2:00 PM", "title": "Leave for Tampa airport", "where": "", "note": "Dad will set the exact time, and Dad's exact time is always earlier than you think is reasonable.", "img": null, "badge": "Fixed time", "booked": false, "kind": "plane", "mentions": [], "mentionText": ""}, {"time": "5:00 PM", "title": "Tampa to Amsterdam, then 4h25 at Schiphol", "where": "", "note": "Delta DL0236 to Amsterdam.", "img": null, "badge": "Fixed time", "booked": false, "kind": "plane", "mentions": [], "mentionText": ""}]}, {"date": "2026-12-21", "dow": "Monday", "short": "Mon", "num": 21, "mon": "Dec", "title": "Bonjour, Paris", "area": "Amsterdam to the Marais", "summary": "Your body will insist it's 2:00 AM. Your body is wrong. The mission today is simple: get to the apartment, see one beautiful thing, eat one great dinner, and stay awake until 9:00 PM. Naps are the enemy.", "hero": "img/day-2026-12-21.jpg", "events": [{"time": "8:00 AM", "title": "Land in Amsterdam", "where": "", "note": "Passport control is here, with a photo and fingerprints for the new EU border system.", "img": null, "badge": "Fixed time", "booked": false, "kind": "plane", "mentions": [], "mentionText": ""}, {"time": "12:25 PM", "title": "Amsterdam to Paris CDG", "where": "", "note": "A quick hop on KLM.", "img": null, "badge": "Fixed time", "booked": false, "kind": "plane", "mentions": [], "mentionText": ""}, {"time": "2:20 PM", "title": "CDG airport to the apartment by République", "where": "", "note": "Van to the apartment.", "img": null, "badge": "Fixed time", "booked": false, "kind": "van", "mentions": [], "mentionText": ""}, {"time": "3:15 PM", "title": "Where to leave bags before the 4 PM check-in", "where": "", "note": "Plan B, only if the apartment can't take our bags early", "img": null, "badge": "Plan B", "booked": false, "kind": "van", "mentions": [], "mentionText": ""}, {"time": "4:00 PM", "title": "Check in at the apartment", "where": "", "note": "19 Rue Béranger.", "img": null, "badge": "Fixed time", "booked": false, "kind": "home", "mentions": [], "mentionText": ""}, {"time": "5:30 PM", "title": "Bouillon Republique", "where": "39 boulevard du Temple, 75003 Paris, 3rd arr.", "note": "Mom booked six of us at 5:30, the last table they had that night.", "img": "img/bouillon-republique.jpg", "badge": "Booked", "booked": true, "kind": "food", "mentions": [], "mentionText": ""}, {"time": "6:45 PM", "title": "Place des Vosges", "where": "3rd and 4th arr.", "note": "The oldest planned square in Paris, about 15 minutes' walk from dinner.", "img": "img/place-des-vosges.jpg", "badge": "", "booked": false, "kind": "star", "mentions": [], "mentionText": ""}, {"time": "7:00 PM", "title": "Carette, Place des Vosges", "where": "25 place des Vosges, 75003 Paris (under the arcades), 3rd arr.", "note": "From the bucket list, right on the square.", "img": null, "badge": "", "booked": false, "kind": "food", "mentions": [], "mentionText": ""}, {"time": "9:00 PM", "title": "Bed. You made it.", "where": "", "note": "Tomorrow starts slow on purpose.", "img": null, "badge": "", "booked": false, "kind": "home", "mentions": [], "mentionText": ""}]}, {"date": "2026-12-22", "dow": "Tuesday", "short": "Tue", "num": 22, "mon": "Dec", "title": "The Haut Marais", "area": "Our neighborhood", "summary": "You asked for the Catacombs twice, so we open with six million skeletons before lunch. After that it's all a short walk from the apartment: a big lunch, a museum full of early airplanes and strange machines, and the best caramels in France. Pace yourself. Dinner is couscous by the mountain.", "hero": null, "events": [{"time": "8:45 AM", "title": "Tout Autour du Pain (also called 134 RdT)", "where": "134 rue de Turenne, 75003 Paris, 3rd arr.", "note": "Bucket list: a real French bakery, four minutes from the apartment, with a prize-winning croissant.", "img": null, "badge": "", "booked": false, "kind": "star", "mentions": [], "mentionText": ""}, {"time": "10:00 AM", "title": "Paris Catacombs (Les Catacombes de Paris)", "where": "14th arr.", "note": "Tunnels under the city lined with the bones of six million Parisians.", "img": "img/wish-catacombs.jpg", "badge": "Tickets on sale Dec 15", "booked": false, "kind": "star", "mentions": [], "mentionText": ""}, {"time": "11:45 AM", "title": "Cafe Charlot", "where": "38 rue de Bretagne, 75003 Paris, 3rd arr.", "note": "A coffee and a sit-down at a real Paris cafe while we recover from the skeletons.", "img": null, "badge": "", "booked": false, "kind": "food", "mentions": [], "mentionText": ""}, {"time": "1:00 PM", "title": "Fat Belly", "where": "57 rue Charlot, 75003 Paris, 3rd arr.", "note": "Reserved for six.", "img": null, "badge": "Booked", "booked": true, "kind": "food", "mentions": [], "mentionText": ""}, {"time": "2:30 PM", "title": "Musee des Arts et Metiers", "where": "60 rue Reaumur, 75003 Paris, 3rd arr.", "note": "Walk off lunch among old planes, robots and a giant pendulum.", "img": "img/musee-des-arts-et-metiers.jpg", "badge": "", "booked": false, "kind": "star", "mentions": [], "mentionText": ""}, {"time": "4:45 PM", "title": "Jacques Genin", "where": "133 rue de Turenne, 75003 Paris, 3rd arr.", "note": "Hot chocolate thick enough to stand a spoon in, and caramels worth smuggling home.", "img": null, "badge": "", "booked": false, "kind": "star", "mentions": [], "mentionText": ""}, {"time": "7:00 PM", "title": "Chez Omar", "where": "47 rue de Bretagne, 75003 Paris, 3rd arr.", "note": "Couscous.", "img": null, "badge": "", "booked": false, "kind": "food", "mentions": [], "mentionText": ""}]}, {"date": "2026-12-23", "dow": "Wednesday", "short": "Wed", "num": 23, "mon": "Dec", "title": "Wild card day", "area": "To be decided", "summary": "The Strasbourg trains sold out, so this day is wide open. Disneyland or another day exploring Paris: we're still deciding. Mom picks up her Louis Vuitton order today.", "hero": null, "events": [{"time": "All day", "title": "Plan coming", "where": "", "note": "Disneyland or more Paris.", "img": null, "badge": "Fixed time", "booked": false, "kind": "star", "mentions": [], "mentionText": ""}, {"time": "Any time", "title": "Mom's errand: Louis Vuitton at Pont Neuf", "where": "", "note": "Mom picks up her order at the Louis Vuitton headquarters and café, 2 rue du Pont Neuf.", "img": null, "badge": "", "booked": false, "kind": "star", "mentions": [], "mentionText": ""}, {"time": "7:30 PM", "title": "McDonald's Paris République", "where": "3rd arr.", "note": "Bucket list: McDonald's in Paris.", "img": null, "badge": "", "booked": false, "kind": "food", "mentions": [], "mentionText": ""}]}, {"date": "2026-12-24", "dow": "Thursday", "short": "Thu", "num": 24, "mon": "Dec", "title": "Christmas Eve", "area": "Porte Maillot and the 8th", "summary": "The fanciest day of the trip: an opera house that looks like the inside of a jewelry box, burgers for lunch (balance), a ballet with a full orchestra, and a dressed-up dinner. Tonight is the nice outfit night. Yes, real shoes. In France the big Christmas meal is tonight, so we're doing it properly.", "hero": "img/day-2026-12-24.jpg", "events": [{"time": "9:15 AM", "title": "Du Pain et des Idées", "where": "34 rue Yves Toudic, 75010 Paris, 10th arr.", "note": "One of the most famous bakeries in Paris, open weekdays only.", "img": "img/wish-bakery-du-pain-et-des-idees.jpg", "badge": "", "booked": false, "kind": "star", "mentions": [], "mentionText": ""}, {"time": "10:30 AM", "title": "Palais Garnier (Paris Opera House)", "where": "Place de l'Opéra, 75009 Paris, 9th arr.", "note": "Bucket list: the opera house from The Phantom of the Opera.", "img": "img/wish-palais-garnier.jpg", "badge": "Booked", "booked": true, "kind": "star", "mentions": ["royce"], "mentionText": "Royce's free ticket gets picked up at the ticket office, so bring his passport."}, {"time": "12:00 PM", "title": "Stock up for Christmas morning", "where": "3rd arr.", "note": "Almost every shop is closed tomorrow.", "img": null, "badge": "", "booked": false, "kind": "star", "mentions": [], "mentionText": ""}, {"time": "12:30 PM", "title": "PNY (Paris New York) burgers, Haut Marais", "where": "1 rue Perrée, 75003 Paris, 3rd arr.", "note": "Bucket list: PNY burgers.", "img": null, "badge": "", "booked": false, "kind": "food", "mentions": [], "mentionText": ""}, {"time": "1:45 PM", "title": "Leave for the ballet", "where": "", "note": "Uber to Porte Maillot, about 25 minutes in Christmas Eve traffic, or the Metro.", "img": null, "badge": "Fixed time", "booked": false, "kind": "go", "mentions": [], "mentionText": ""}, {"time": "3:00 PM", "title": "The Nutcracker (Casse-Noisette), Ballet and Orchestra", "where": "Palais des Congrès de Paris, 2 Place de la Porte Maillot, 75017 Paris, 17th arr.", "note": "Tickets bought: six seats together in row V, in the best section.", "img": null, "badge": "Booked", "booked": true, "kind": "star", "mentions": [], "mentionText": ""}, {"time": "5:30 PM", "title": "Back to the apartment", "where": "", "note": "Feet up for a bit, but stay in the nice clothes.", "img": null, "badge": "", "booked": false, "kind": "home", "mentions": [], "mentionText": ""}, {"time": "8:00 PM", "title": "Café Gisèle", "where": "68 Boulevard Saint-Germain, 75005 Paris, 5th arr.", "note": "Christmas Eve dinner in the Latin Quarter, five minutes from Notre-Dame.", "img": null, "badge": "Booked", "booked": true, "kind": "food", "mentions": [], "mentionText": ""}]}, {"date": "2026-12-25", "dow": "Friday", "short": "Fri", "num": 25, "mon": "Dec", "title": "Joyeux Noël", "area": "The Seine and the lights", "summary": "Merry Christmas from Paris. The museums and most shops are closed, so today the city is the present: a market lunch by Notre-Dame, a walk along the river, a Ferris wheel and every light they own. Trains run on a holiday schedule, so we wait a little and complain a little.", "hero": "img/day-2026-12-25.jpg", "events": [{"time": "9:30 AM", "title": "Christmas morning at the apartment", "where": "", "note": "Pastries, the bûche, pajamas and no rush.", "img": null, "badge": "", "booked": false, "kind": "home", "mentions": [], "mentionText": ""}, {"time": "10:45 AM", "title": "Moulin Rouge (photo stop at the red windmill)", "where": "82 boulevard de Clichy, 75018 Paris, 18th arr.", "note": "Optional, with the next stop.", "img": "img/wish-moulin-rouge.jpg", "badge": "", "booked": false, "kind": "star", "mentions": [], "mentionText": ""}, {"time": "11:15 AM", "title": "Montmartre and Sacré-Cœur", "where": "Basilique du Sacré-Cœur, 35 Rue du Chevalier de la Barre, 75018 Paris, 18th arr.", "note": "Optional.", "img": "img/montmartre-sacre-coeur.jpg", "badge": "", "booked": false, "kind": "star", "mentions": [], "mentionText": ""}, {"time": "1:15 PM", "title": "Notre-Dame Christmas market (Square René Viviani)", "where": "Square René Viviani, 2 Rue du Fouarre, 75005 Paris, 5th arr.", "note": "Lunch from the wooden huts.", "img": null, "badge": "", "booked": false, "kind": "star", "mentions": [], "mentionText": ""}, {"time": "1:45 PM", "title": "Notre-Dame de Paris", "where": "6 Parvis Notre-Dame, Place Jean-Paul II, 75004 Paris, 4th arr.", "note": "It burned in 2019 and reopened in 2024.", "img": "img/notre-dame-cathedral.jpg", "badge": "", "booked": false, "kind": "star", "mentions": [], "mentionText": ""}, {"time": "2:15 PM", "title": "Christmas Day Seine walk: Notre-Dame to the Tuileries", "where": "Start: Square René Viviani, 75005, 5th, 6th, 1st arr.", "note": "About an hour along the river to the Louvre pyramid.", "img": "img/seine-walk-christmas-day.jpg", "badge": "", "booked": false, "kind": "star", "mentions": [], "mentionText": ""}, {"time": "3:15 PM", "title": "La Magie de Noël at the Tuileries (Christmas market and fair)", "where": "Jardin des Tuileries, Rue de Rivoli side, 75001 Paris, 1st arr.", "note": "Ferris wheel before sunset, then churros.", "img": "img/tuileries-christmas-market-holiday.jpg", "badge": "", "booked": false, "kind": "star", "mentions": [], "mentionText": ""}, {"time": "4:45 PM", "title": "Champs-Élysées and Avenue Montaigne Christmas lights", "where": "8th arr.", "note": "Walk out of the Tuileries, across Place de la Concorde and up the famous avenue as every tree lights up.", "img": "img/champs-elysees-montaigne-lights.jpg", "badge": "", "booked": false, "kind": "star", "mentions": [], "mentionText": ""}, {"time": "5:45 PM", "title": "Back to the apartment", "where": "", "note": "Uber, or line 9 straight home from the Champs-Élysées.", "img": null, "badge": "", "booked": false, "kind": "home", "mentions": [], "mentionText": ""}, {"time": "7:30 PM", "title": "Leave for dinner", "where": "", "note": "Uber to Place Vendôme, about 20 minutes, or the Metro, about 25.", "img": null, "badge": "Fixed time", "booked": false, "kind": "go", "mentions": [], "mentionText": ""}, {"time": "8:00 PM", "title": "Place Vendôme Christmas lights", "where": "Place Vendôme, 75001 Paris, 1st arr.", "note": "Mom's idea: the fanciest square in Paris, all lit up, on the way to dinner.", "img": "img/place-vendome-lights.jpg", "badge": "", "booked": false, "kind": "star", "mentions": [], "mentionText": ""}, {"time": "9:00 PM", "title": "Pink Mamma", "where": "20 bis rue de Douai, 75009 Paris, 9th arr.", "note": "Christmas dinner, Italian style: four floors of plants, pink lights and truffle pasta.", "img": null, "badge": "Booked", "booked": true, "kind": "food", "mentions": [], "mentionText": ""}]}, {"date": "2026-12-26", "dow": "Saturday", "short": "Sat", "num": 26, "mon": "Dec", "title": "Dior and the grand stores", "area": "Moving day", "summary": "We pack up the apartment, move to the hotel, then spend the afternoon looking at things we can't afford in very beautiful buildings. Tonight Mom and Dad have a date, and the four of you are on your own for dinner near the hotel. Madison is in charge. Madison, we're so sorry.", "hero": "img/day-2026-12-26.jpg", "events": [{"time": "8:30 AM", "title": "Pack up", "where": "", "note": "Everything out of the apartment before 11:00 AM.", "img": null, "badge": "", "booked": false, "kind": "home", "mentions": [], "mentionText": ""}, {"time": "10:15 AM", "title": "Moving from République to the Courtyard Gare de Lyon", "where": "", "note": "Van to the hotel.", "img": null, "badge": "Fixed time", "booked": false, "kind": "van", "mentions": [], "mentionText": ""}, {"time": "11:30 AM", "title": "Galeries Lafayette Paris Haussmann", "where": "40 Boulevard Haussmann, 75009 Paris, 9th arr.", "note": "Bucket list: \"La Galleria mall.\" A department store with a stained-glass dome and a giant tree hanging under it.", "img": "img/galeries-lafayette-haussmann.jpg", "badge": "", "booked": false, "kind": "star", "mentions": [], "mentionText": ""}, {"time": "12:00 PM", "title": "Jellycat Pâtisserie at Galeries Lafayette Haussmann", "where": "9th arr.", "note": "Bucket list: a pastry shop where every pastry is a stuffed animal and the staff \"bake\" it for you.", "img": null, "badge": "Booked", "booked": true, "kind": "star", "mentions": [], "mentionText": ""}, {"time": "1:00 PM", "title": "Printemps Haussmann", "where": "64 Boulevard Haussmann, 75009 Paris, 9th arr.", "note": "Next door, with its own windows.", "img": "img/printemps-haussmann.jpg", "badge": "", "booked": false, "kind": "star", "mentions": [], "mentionText": ""}, {"time": "1:45 PM", "title": "Blend Hamburger, Madeleine", "where": "18 rue Duphot, 75001 Paris, 1st arr.", "note": "Bucket list: Blend.", "img": null, "badge": "", "booked": false, "kind": "food", "mentions": [], "mentionText": ""}, {"time": "3:00 PM", "title": "La Galerie Dior", "where": "11 Rue François 1er, 75008 Paris, 8th arr.", "note": "A staircase lined with thousands of tiny dresses and bags.", "img": null, "badge": "Same-day tickets", "booked": false, "kind": "star", "mentions": [], "mentionText": ""}, {"time": "4:45 PM", "title": "Avenue Montaigne window shopping and Dior lights", "where": "Avenue Montaigne, 75008 Paris (Dior flagship at 30 Avenue Montaigne), 8th arr.", "note": "Step outside as the Dior building lights up.", "img": "img/avenue-montaigne.jpg", "badge": "", "booked": false, "kind": "star", "mentions": [], "mentionText": ""}, {"time": "7:00 PM", "title": "PNY (Faubourg Saint-Antoine)", "where": "120 Rue du Faubourg Saint-Antoine, 75012 Paris, 12th arr.", "note": "Kids' dinner on your own: more PNY burgers, a 12 minute walk from the hotel.", "img": null, "badge": "", "booked": false, "kind": "food", "mentions": ["madison"], "mentionText": "Madison holds the card."}, {"time": "7:00 PM", "title": "Or stay close to the hotel", "where": "", "note": "Room service, the McDonald's in Gare de Lyon, or anything near the hotel that everyone agrees on.", "img": null, "badge": "", "booked": false, "kind": "home", "mentions": ["madison"], "mentionText": "Madison decides."}, {"time": "7:00 PM", "title": "Maison de la Truffe (Madeleine)", "where": "19 Place de la Madeleine, 75008 Paris, 8th arr.", "note": "Mom and Dad's date night: a truffle dinner at the Madeleine.", "img": null, "badge": "Booked", "booked": true, "kind": "food", "mentions": [], "mentionText": ""}]}, {"date": "2026-12-27", "dow": "Sunday", "short": "Sun", "num": 27, "mon": "Dec", "title": "Versailles", "area": "Day trip by RER C", "summary": "One king built himself a house with 2,300 rooms and a hallway made of mirrors. Today we go judge his choices. It will be busy, so we start early. The fountains are off for winter and the sun quits around 5:00 PM.", "hero": "img/day-2026-12-27.jpg", "events": [{"time": "8:30 AM", "title": "Blé Sucré (near Gare de Lyon)", "where": "7 rue Antoine Vollon, 75012 Paris (on Square Trousseau), 12th arr.", "note": "Breakfast from the best bakery near the hotel.", "img": null, "badge": "", "booked": false, "kind": "star", "mentions": [], "mentionText": ""}, {"time": "9:15 AM", "title": "Leave for Versailles", "where": "", "note": "Uber, about 40 minutes straight to the gates, or RER C to Versailles Château Rive Gauche, about 45 minutes plus a 10 minute walk.", "img": null, "badge": "Fixed time", "booked": false, "kind": "go", "mentions": [], "mentionText": ""}, {"time": "10:30 AM", "title": "Palace of Versailles", "where": "Place d'Armes, 78000 Versailles", "note": "Mom booked our 10:30 AM entry, the earliest slot left.", "img": "img/chateau-de-versailles.jpg", "badge": "Booked", "booked": true, "kind": "star", "mentions": [], "mentionText": ""}, {"time": "5:45 PM", "title": "Back in Paris", "where": "", "note": "The palace closes at 5:30 PM.", "img": null, "badge": "", "booked": false, "kind": "go", "mentions": [], "mentionText": ""}, {"time": "6:30 PM", "title": "Bercy Village (Cour Saint-Émilion) Christmas forest", "where": "Cour Saint-Émilion, 75012 Paris, 12th arr.", "note": "A lit-up street of old wine warehouses, a short walk from the hotel", "img": "img/bercy-village-lights.jpg", "badge": "", "booked": false, "kind": "star", "mentions": [], "mentionText": ""}, {"time": "7:30 PM", "title": "Kitchen and Bar (hotel restaurant)", "where": "Inside the Courtyard Paris Gare de Lyon, 12th arr.", "note": "Easy dinner downstairs.", "img": null, "badge": "", "booked": false, "kind": "food", "mentions": [], "mentionText": ""}]}, {"date": "2026-12-28", "dow": "Monday", "short": "Mon", "num": 28, "mon": "Dec", "title": "Ramen, Mona Lisa and a boat", "area": "The big day", "summary": "A slow morning, a lunch crawl through Little Tokyo, the world's most famous hot chocolate, two and a half hours in the Louvre with a guide, and then dinner on a boat under the Eiffel Tower. We go straight from the museum to the boat, so dress for dinner before we leave the hotel. We're not going up the tower. You can't see the Eiffel Tower from the Eiffel Tower.", "hero": "img/day-2026-12-28.jpg", "events": [{"time": "9:30 AM", "title": "Slow morning", "where": "", "note": "Sleep in.", "img": null, "badge": "", "booked": false, "kind": "home", "mentions": [], "mentionText": ""}, {"time": "11:30 AM", "title": "Leave the hotel, dressed for dinner", "where": "", "note": "We won't be back until after the boat, so wear the dinner clothes now: no shorts, no flip-flops, no sportswear, and shoes you can walk in all...", "img": null, "badge": "Fixed time", "booked": false, "kind": "go", "mentions": [], "mentionText": ""}, {"time": "12:00 PM", "title": "Little Tokyo food crawl", "where": "", "note": "Royce's pick.", "img": null, "badge": "", "booked": false, "kind": "star", "mentions": ["royce"], "mentionText": "Royce's pick."}, {"time": "2:00 PM", "title": "Angelina (Rue de Rivoli)", "where": "226 Rue de Rivoli, 75001 Paris, 1st arr.", "note": "Hot chocolate so thick it's basically a warm candy bar.", "img": "img/angelina-rivoli.jpg", "badge": "", "booked": false, "kind": "food", "mentions": [], "mentionText": ""}, {"time": "2:45 PM", "title": "Jardin des Tuileries, Rue de Rivoli and La Magie de Noël Christmas market", "where": "1st arr.", "note": "A lap of the market and the garden on the way to the Louvre.", "img": "img/tuileries-christmas-market-holiday.jpg", "badge": "", "booked": false, "kind": "star", "mentions": [], "mentionText": ""}, {"time": "3:45 PM", "title": "Meet our Louvre guide", "where": "", "note": "Meet at the Arc de Triomphe du Carrousel, the small pink arch between the Tuileries and the glass pyramid, a two minute walk from the market.", "img": null, "badge": "Fixed time", "booked": false, "kind": "star", "mentions": [], "mentionText": ""}, {"time": "4:00 PM", "title": "Musée du Louvre", "where": "1st arr.", "note": "Mom booked a semi-private tour of the masterpieces, 4:00 to 6:30 PM, with a small group and a guide.", "img": "img/musee-du-louvre.jpg", "badge": "Booked", "booked": true, "kind": "star", "mentions": [], "mentionText": ""}, {"time": "6:30 PM", "title": "Straight to the boat", "where": "", "note": "Uber to the foot of the Eiffel Tower, about 25 minutes in evening traffic.", "img": null, "badge": "Fixed time", "booked": false, "kind": "go", "mentions": [], "mentionText": ""}, {"time": "8:30 PM", "title": "Bateaux Parisiens dinner cruise", "where": "7th arr.", "note": "Mom booked the Premier service, the tables up front by the windows.", "img": null, "badge": "Booked", "booked": true, "kind": "star", "mentions": [], "mentionText": ""}, {"time": "11:00 PM", "title": "Back to the hotel", "where": "", "note": "Uber back, about 25 minutes, or line 6 and line 1 to Gare de Lyon, about 40.", "img": null, "badge": "", "booked": false, "kind": "home", "mentions": [], "mentionText": ""}]}, {"date": "2026-12-29", "dow": "Tuesday", "short": "Tue", "num": 29, "mon": "Dec", "title": "Last day", "area": "Orsay, vintage and Bofinger", "summary": "One more museum (the good one, inside an old train station), then Madison's afternoon: designer vintage and pay-by-weight racks from République down through the Marais. Our last dinner in Paris is at Bofinger, under a stained-glass dome. Then we pack, because the alarm is going off at an hour that shouldn't exist.", "hero": "img/day-2026-12-29.jpg", "events": [{"time": "10:30 AM", "title": "Musée d'Orsay", "where": "Esplanade Valéry Giscard d'Estaing, 75007 Paris, 7th arr.", "note": "Monet, Van Gogh and a giant clock you can look through at the city.", "img": "img/musee-d-orsay.jpg", "badge": "Mom is booking", "booked": false, "kind": "star", "mentions": [], "mentionText": ""}, {"time": "12:30 PM", "title": "Back to the Marais", "where": "", "note": "Uber to République, about 15 minutes, or the Metro, about 25.", "img": null, "badge": "", "booked": false, "kind": "go", "mentions": [], "mentionText": ""}, {"time": "1:00 PM", "title": "Dumbo smash burgers, Marais", "where": "6 rue de Poitou, 75003 Paris, 3rd arr.", "note": "Bucket list: the smash burger we couldn't fit on day one.", "img": null, "badge": "", "booked": false, "kind": "food", "mentions": [], "mentionText": ""}, {"time": "2:00 PM", "title": "Designer vintage walk", "where": "", "note": "Madison's pick.", "img": null, "badge": "", "booked": false, "kind": "star", "mentions": ["madison"], "mentionText": "Madison's pick."}, {"time": "3:30 PM", "title": "Marais vintage crawl", "where": "", "note": "Down Rue du Temple into the Marais, finishing at the pay-by-weight shops, where clothes are sold like apples.", "img": null, "badge": "", "booked": false, "kind": "star", "mentions": [], "mentionText": ""}, {"time": "7:00 PM", "title": "Bofinger", "where": "5-7 Rue de la Bastille, 75004 Paris, 4th arr.", "note": "Our last meal in Paris, at the oldest brasserie in the city, under a stained-glass dome.", "img": null, "badge": "Booked", "booked": true, "kind": "food", "mentions": [], "mentionText": ""}, {"time": "9:30 PM", "title": "Pack and charge everything", "where": "", "note": "Bags zipped tonight.", "img": null, "badge": "", "booked": false, "kind": "home", "mentions": [], "mentionText": ""}]}, {"date": "2026-12-30", "dow": "Wednesday", "short": "Wed", "num": 30, "mon": "Dec", "title": "Home", "area": "Paris to Tampa", "summary": "A very early start and a very long day. The good news: you get six hours back on the way home, so you land the same afternoon you left. Time travel, sort of.", "hero": null, "events": [{"time": "4:30 AM", "title": "Wake up", "where": "", "note": "Yes, really.", "img": null, "badge": "Fixed time", "booked": false, "kind": "home", "mentions": [], "mentionText": ""}, {"time": "5:15 AM", "title": "Hotel to CDG for the 9:10 AM flight home", "where": "", "note": "Van to the airport.", "img": null, "badge": "Fixed time", "booked": false, "kind": "van", "mentions": [], "mentionText": ""}, {"time": "9:10 AM", "title": "Delta DL0083 to Atlanta", "where": "", "note": "Terminal 2E.", "img": null, "badge": "Fixed time", "booked": false, "kind": "plane", "mentions": [], "mentionText": ""}, {"time": "3:45 PM", "title": "Delta DL2357 to Tampa", "where": "", "note": "Lands 5:15 PM.", "img": null, "badge": "Fixed time", "booked": false, "kind": "plane", "mentions": [], "mentionText": ""}]}], "seats": {"tj": "48G", "sarah": "21J", "madison": "21H", "pearce": "48F", "harper": "48D", "royce": "48C"}, "seatNote": {"tj": "Row 48 with Pearce, Harper, Royce.", "sarah": "Row 21 with Madison.", "madison": "Row 21 with Mom.", "pearce": "Row 48 with Harper, Royce, Dad.", "harper": "Row 48 with Pearce, Royce, Dad.", "royce": "Row 48 with Pearce, Harper, Dad."}, "words": [{"french": "Bonjour", "say_it": "bohn-ZHOOR", "english": "Hello. Say it first, every time."}, {"french": "Bonsoir", "say_it": "bohn-SWAHR", "english": "Good evening. Swap it in after about 6 PM."}, {"french": "S'il vous plaît", "say_it": "seel voo PLEH", "english": "Please"}, {"french": "Merci", "say_it": "mehr-SEE", "english": "Thank you"}, {"french": "Au revoir", "say_it": "oh ruh-VWAHR", "english": "Goodbye"}, {"french": "Oui / Non", "say_it": "wee / nohn", "english": "Yes / No"}, {"french": "Pardon", "say_it": "par-DOHN", "english": "Sorry, excuse me (bumping, squeezing past)"}, {"french": "Excusez-moi", "say_it": "ex-kew-zay MWAH", "english": "Excuse me (to get someone's attention)"}, {"french": "Parlez-vous anglais ?", "say_it": "par-lay voo ahn-GLEH", "english": "Do you speak English?"}, {"french": "Je ne comprends pas", "say_it": "zhuh nuh kohm-prahn PAH", "english": "I don't understand"}, {"french": "Où sont les toilettes ?", "say_it": "oo sohn lay twah-LET", "english": "Where's the bathroom?"}, {"french": "C'est combien ?", "say_it": "say kohm-BYAN", "english": "How much is it?"}, {"french": "Au secours !", "say_it": "oh suh-KOOR", "english": "Help!"}, {"french": "Je voudrais...", "say_it": "zhuh voo-DREH", "english": "I would like..."}, {"french": "Un pain au chocolat", "say_it": "uhn pan oh shoh-koh-LAH", "english": "A chocolate croissant. You'll use this one daily."}, {"french": "Un chocolat chaud", "say_it": "uhn shoh-koh-LAH SHOH", "english": "A hot chocolate"}, {"french": "Une carafe d'eau", "say_it": "oon kah-RAHF DOH", "english": "A pitcher of tap water (free)"}, {"french": "L'addition, s'il vous plaît", "say_it": "lah-dee-SYOHN", "english": "The check, please"}, {"french": "C'était délicieux", "say_it": "say-teh day-lee-SYUH", "english": "That was delicious. Servers love hearing it."}, {"french": "Sans", "say_it": "sahn", "english": "Without. \"Sans oignons\" is no onions."}, {"french": "Poulet / Bœuf / Porc", "say_it": "poo-LEH / buhf / por", "english": "Chicken / beef / pork"}, {"french": "Poisson", "say_it": "pwah-SOHN", "english": "Fish. One letter away from \"poison,\" so read carefully."}, {"french": "Fromage / Jambon / Œuf", "say_it": "froh-MAHZH / zhahm-BOHN / uhf", "english": "Cheese / ham / egg"}, {"french": "Frites", "say_it": "freet", "english": "Fries. They are not called French fries here."}, {"french": "Glace", "say_it": "glahss", "english": "Ice cream"}, {"french": "Saignant / À point / Bien cuit", "say_it": "sen-YAHN / ah PWAN / byan KWEE", "english": "Rare / medium / well done. French \"medium\" is pinker than ours."}, {"french": "Escargots", "say_it": "ess-kar-GOH", "english": "Snails. Garlic butter does most of the work. Try one."}, {"french": "Sortie", "say_it": "sor-TEE", "english": "Exit"}, {"french": "Entrée", "say_it": "ahn-TRAY", "english": "Entrance. On a menu it means the starter, not the main course."}, {"french": "Poussez / Tirez", "say_it": "poo-SAY / tee-RAY", "english": "Push / pull. You will get this wrong at least once."}, {"french": "Ouvert / Fermé", "say_it": "oo-VEHR / fehr-MAY", "english": "Open / closed"}, {"french": "Correspondance", "say_it": "koh-reh-spohn-DAHNS", "english": "Transfer to another Metro line"}, {"french": "Sur place / À emporter", "say_it": "soor plahss / ah ahm-por-TAY", "english": "Eat here / to go"}], "challengeTitle": "The bonjour challenge", "challenge": "Each of you orders your own pastry in French at least once before we come home: \"Bonjour ! Je voudrais un pain au chocolat, s'il vous plaît. Merci, au revoir !\" That's the whole script. First one to do it without Mom or Dad stepping in picks dessert that night.", "bingo": ["See the Eiffel Tower sparkle", "Eat a pain au chocolat", "Order something in French", "Ride the Metro", "Find the Mona Lisa", "Hall of Mirrors selfie", "Eat at a Christmas market", "Eat a crêpe", "Hot chocolate at Angelina", "Climb up to Sacré-Cœur", "See the red windmill", "Spot a Notre-Dame gargoyle", "Ride the Ferris wheel", "Say bonsoir after 6 PM", "Dog in a restaurant", "Find a bûche de Noël", "Eat a PNY burger", "Spot someone in a beret", "See the Galeries Lafayette tree", "Jellycat pastry photo", "Eat a macaron", "Find the Phantom's Box 5", "Dinner on a boat", "Pay in euros yourself"], "takeoff": "2026-12-20T22:00:00Z", "home": "2026-12-30T22:15:00Z"};
+var ICONS = {"plane": "<path d=\"M2.5 13.5 21 6l-2.6 4.2L10 14l-1 5-2-.3.2-4.2-4.7-1Z\"/>", "van": "<path d=\"M3 7h11l4 4h3v5h-2a2 2 0 0 1-4 0H9a2 2 0 0 1-4 0H3Z\"/>", "food": "<path d=\"M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M16 3c-2 1-3 4-3 7h3v11\"/>", "home": "<path d=\"M3 11 12 4l9 7M5 10v10h14V10\"/>", "go": "<path d=\"M5 12h13M13 6l6 6-6 6\"/>", "star": "<path d=\"m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z\"/>"};
+var app = document.getElementById("app");
+var qs = new URLSearchParams(location.search);
+function h(tag, attrs) {
+  var el = document.createElement(tag);
+  for (var k in attrs || {}) {
+    var v = attrs[k]; if (v == null) continue;
+    if (k === "text") el.textContent = v; else if (k === "html") el.innerHTML = v;
+    else if (k.slice(0, 2) === "on") el.addEventListener(k.slice(2), v); else el.setAttribute(k, v);
+  }
+  for (var i = 2; i < arguments.length; i++) {
+    var c = arguments[i]; if (c == null) continue;
+    (Array.isArray(c) ? c : [c]).forEach(function (x) { if (x != null) el.appendChild(typeof x === "string" ? document.createTextNode(x) : x); });
+  }
+  return el;
+}
+function store(k, v) { try { if (v === undefined) return JSON.parse(localStorage.getItem("myparis:" + k)); localStorage.setItem("myparis:" + k, JSON.stringify(v)); } catch (e) { return null; } }
+function person(id) { return D.people.filter(function (p) { return p.id === id; })[0]; }
+
+/* Paris clock: the date and minutes-past-midnight in Paris right now */
+function parisNow() {
+  var o = qs.get("now") ? new Date(qs.get("now")) : new Date();
+  var f = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Paris", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false });
+  var p = {}; f.formatToParts(o).forEach(function (x) { p[x.type] = x.value; });
+  return { real: o, date: p.year + "-" + p.month + "-" + p.day, mins: (+p.hour % 24) * 60 + (+p.minute) };
+}
+function toMins(t) { var m = /^(\d{1,2}):(\d{2})\s*(AM|PM)$/.exec(t || ""); if (!m) return null; var hr = +m[1] % 12 + (m[3] === "PM" ? 12 : 0); return hr * 60 + +m[2]; }
+
+var me = qs.get("who") || store("who");
+var tab = "home", dayPick = null;
+
+function render() {
+  app.innerHTML = "";
+  var p = person(me);
+  if (!p) return renderPicker();
+  document.documentElement.style.setProperty("--me", p.color);
+  var now = parisNow();
+  app.appendChild(topBox(p, now));
+  var tabs = h("div", { class: "tabs" }, [["home", "Me"], ["days", "Days"], ["bingo", "Bingo"]].map(function (t) {
+    return h("button", { "aria-pressed": String(tab === t[0]), onclick: function () { tab = t[0]; render(); window.scrollTo(0, 0); } }, t[1]);
+  }));
+  app.appendChild(tabs);
+  if (tab === "home") renderHome(p, now);
+  if (tab === "days") renderDays(p, now);
+  if (tab === "bingo") renderBingo(p);
+  app.appendChild(h("footer", null, h("p", { class: "links" }, "Grown-up version: ", h("a", { href: "./" }, "the full trip page"), " · ", h("a", { href: "timeline.html" }, "timeline"))));
+}
+
+function renderPicker() {
+  document.documentElement.style.setProperty("--me", "#2f6fde");
+  app.appendChild(h("div", { class: "pick" },
+    h("h1", { text: "Who's looking?" }),
+    h("p", { text: "Tap your name. Your phone will remember you." }),
+    h("div", { class: "names" }, D.people.map(function (p) {
+      return h("button", { class: p.kid ? null : "grown", style: "background:" + p.color, onclick: function () { me = p.id; store("who", me); tab = "home"; render(); } }, p.name);
+    }))));
+}
+
+function topBox(p, now) {
+  var start = new Date(D.takeoff), end = new Date(D.home), t = now.real;
+  var box = h("div", { class: "top" },
+    h("button", { class: "switch", onclick: function () { me = null; store("who", null); render(); } }, "Not " + p.name + "?"),
+    h("h1", { class: "hi", text: (((t >= start && t < end) ? now.mins / 60 : t.getHours()) >= 18 ? "Bonsoir, " : "Bonjour, ") + p.name + "!" }));
+  if (t < start) {
+    var s = Math.floor((start - t) / 1000), d = Math.floor(s / 86400), hr = Math.floor(s % 86400 / 3600), mi = Math.floor(s % 3600 / 60);
+    box.appendChild(h("div", { class: "count" },
+      h("div", null, h("b", { text: String(d) }), h("small", { text: d === 1 ? "day" : "days" })),
+      h("div", null, h("b", { text: String(hr) }), h("small", { text: "hours" })),
+      h("div", null, h("b", { text: String(mi) }), h("small", { text: "minutes" }))));
+    box.appendChild(h("div", { class: "status", text: "until wheels up in Tampa" }));
+  } else if (t < end) {
+    var idx = D.days.map(function (x) { return x.date; }).indexOf(now.date);
+    box.appendChild(h("div", { class: "status", text: idx >= 0 ? "Day " + (idx + 1) + " of " + D.days.length + ": " + D.days[idx].title : "Somewhere over the ocean" }));
+  } else {
+    box.appendChild(h("div", { class: "status", text: "Welcome home. Paris misses you already." }));
+  }
+  return box;
+}
+
+function evCard(e, p, extraCls) {
+  var yours = e.mentions.indexOf(p.id) >= 0;
+  var pic = e.img ? h("img", { class: "pic", src: e.img, alt: "", loading: "lazy" })
+                  : h("div", { class: "tile", html: '<svg viewBox="0 0 24 24" aria-hidden="true">' + ICONS[e.kind] + "</svg>" });
+  var tags = [];
+  if (yours) tags.push(h("span", { class: "tag y", text: "This one's yours" }));
+  if (e.booked) tags.push(h("span", { class: "tag b", text: "Booked" }));
+  else if (e.badge && e.badge !== "Plan B") tags.push(h("span", { class: "tag f", text: e.badge }));
+  return h("div", { class: "ev" + (yours ? " yours" : "") + (extraCls ? " " + extraCls : "") }, pic,
+    h("div", null, h("div", { class: "t", text: e.time }), h("div", { class: "n", text: e.title }),
+      e.where ? h("div", { class: "w", text: e.where }) : null,
+      e.note ? h("div", { class: "note", text: e.note }) : null, tags));
+}
+
+function nextEvent(now) {
+  for (var i = 0; i < D.days.length; i++) {
+    var d = D.days[i]; if (d.date < now.date) continue;
+    for (var j = 0; j < d.events.length; j++) {
+      var m = toMins(d.events[j].time);
+      if (d.date > now.date || (m != null && m >= now.mins - 30)) return { day: d, ev: d.events[j] };
+    }
+  }
+  return null;
+}
+
+function renderHome(p, now) {
+  var nx = nextEvent(now);
+  if (nx) {
+    var when = nx.day.date === now.date ? "Today" : nx.day.dow + ", " + nx.day.mon + " " + nx.day.num;
+    app.appendChild(h("div", { class: "box nextup" }, h("div", { class: "label", text: "Next up · " + when }), evCard(nx.ev, p)));
+  }
+  var seat = D.seats[p.id];
+  if (seat) {
+    app.appendChild(h("div", { class: "box" }, h("div", { class: "label", text: "Your seat to Amsterdam" }),
+      h("div", { class: "seat" }, h("div", { class: "num", text: seat }),
+        h("div", null, h("b", { text: "Delta DL0236, Sun Dec 20, 5:00 PM" }), h("div", { class: "w", text: D.seatNote[p.id] || "" })))));
+  }
+  var mine = [];
+  D.days.forEach(function (d) { d.events.forEach(function (e) { if (e.mentions.indexOf(p.id) >= 0) mine.push([d, e]); }); });
+  if (mine.length) {
+    app.appendChild(h("div", { class: "box mine" }, h("h2", { text: "Your stuff" }),
+      h("ul", null, mine.map(function (x) { return h("li", null, h("b", { text: x[0].dow.slice(0, 3) + " " + x[0].mon + " " + x[0].num + ", " + x[1].time + ": " }), x[1].title + (x[1].mentionText.indexOf(x[1].title) >= 0 ? "" : ". " + x[1].mentionText)); }))));
+  }
+  var i = Math.floor(now.real / 86400000) % D.words.length, w = D.words[i];
+  app.appendChild(h("div", { class: "box phrase" }, h("div", { class: "label", text: "French for today" }),
+    h("div", { class: "fr", text: w.french }), h("div", { class: "say", text: "Say it: " + w.say_it }), h("div", { class: "en", text: w.english })));
+  var key = "challenge:" + p.id, done = !!store(key);
+  var cb = h("input", { type: "checkbox", id: "chal" }); cb.checked = done;
+  cb.addEventListener("change", function () { store(key, cb.checked); if (cb.checked) confetti(p.color); });
+  app.appendChild(h("div", { class: "box" }, h("h2", { text: D.challengeTitle }), h("p", { text: D.challenge }),
+    h("label", { class: "chk", for: "chal" }, cb, h("span", { text: "I did it!" }))));
+}
+
+function renderDays(p, now) {
+  var dates = D.days.map(function (d) { return d.date; });
+  if (!dayPick) dayPick = dates.indexOf(now.date) >= 0 ? now.date : dates[0];
+  app.appendChild(h("div", { class: "chips" }, D.days.map(function (d) {
+    return h("button", { "aria-pressed": String(d.date === dayPick), class: d.date === now.date ? "today" : null, onclick: function () { dayPick = d.date; render(); } },
+      h("small", { text: d.dow.slice(0, 3) }), h("b", { text: String(d.num) }));
+  })));
+  var d = D.days[dates.indexOf(dayPick)];
+  app.appendChild(h("div", { class: "dayhead" }, d.hero ? h("img", { src: d.hero, alt: "" }) : null,
+    h("div", null, h("small", { text: d.dow + ", " + d.mon + " " + d.num }), h("h2", { text: d.title }))));
+  if (d.summary) app.appendChild(h("p", { class: "lede", text: d.summary }));
+  var isToday = d.date === now.date, nowIdx = -1;
+  if (isToday) d.events.forEach(function (e, k) { var m = toMins(e.time); if (m != null && m <= now.mins) nowIdx = k; });
+  d.events.forEach(function (e, k) { app.appendChild(evCard(e, p, isToday ? (k < nowIdx ? "past" : k === nowIdx ? "now" : "") : "")); });
+  setTimeout(function () { var b = document.querySelector('.chips button[aria-pressed="true"]'); if (b && b.scrollIntoView) b.scrollIntoView({ block: "nearest", inline: "center" }); }, 0);
+}
+
+function lines() {
+  var L = [];
+  for (var r = 0; r < 5; r++) { L.push([0, 1, 2, 3, 4].map(function (c) { return r * 5 + c; })); L.push([0, 1, 2, 3, 4].map(function (c) { return c * 5 + r; })); }
+  L.push([0, 6, 12, 18, 24]); L.push([4, 8, 12, 16, 20]);
+  return L;
+}
+function renderBingo(p) {
+  var key = "bingo:" + p.id, on = store(key) || [];
+  var cells = D.bingo.slice(0, 12).concat(["FREE"], D.bingo.slice(12, 24));
+  function has(i) { return i === 12 || on.indexOf(i) >= 0; }
+  function count() { return lines().filter(function (l) { return l.every(has); }).length; }
+  var before = count();
+  var box = h("div", { class: "box" }, h("h2", { text: "Paris bingo" }),
+    h("p", { class: "w", text: "Tap a square when you do it. Five in a row wins bragging rights. Get the whole card and you're an honorary Parisian." }));
+  var grid = h("div", { class: "grid" }, cells.map(function (txt, i) {
+    if (i === 12) return h("div", { class: "sq free", text: "Bonjour, Paris!" });
+    return h("button", { class: "sq" + (has(i) ? " on" : ""), "aria-pressed": String(has(i)), onclick: function () {
+      var k = on.indexOf(i); if (k >= 0) on.splice(k, 1); else on.push(i);
+      store(key, on); var after = count(); render(); if (after > before) { var b = document.querySelector(".bingo"); if (b) b.classList.add("show"); confetti(p.color); }
+    } }, txt);
+  }));
+  var got = on.length, rows = count();
+  box.appendChild(grid);
+  box.appendChild(h("div", { class: "bingo", text: "BINGO!" }));
+  box.appendChild(h("div", { class: "score", text: got + " of 24 squares · " + rows + (rows === 1 ? " bingo" : " bingos") + (got === 24 ? " · Honorary Parisian!" : "") }));
+  app.appendChild(box);
+}
+
+function confetti(color) {
+  if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var c = h("div", { class: "confetti" }), cols = [color, "#e0a21b", "#ffffff", "#1b3f8b", "#e8483b"];
+  for (var i = 0; i < 70; i++) c.appendChild(h("i", { style: "left:" + Math.random() * 100 + "%;background:" + cols[i % cols.length] + ";animation-delay:" + Math.random() * .6 + "s" }));
+  document.body.appendChild(c); setTimeout(function () { c.remove(); }, 3200);
+}
+
+render();
+setInterval(function () { if (me && tab === "home") { var y = window.scrollY; render(); window.scrollTo(0, y); } }, 60000);
+</script></body></html>
