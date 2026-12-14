@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My Paris</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Figtree:wght@400;600;700&family=Anton&family=Russo+One&family=Pacifico&family=Permanent+Marker&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Figtree:wght@400;600;700&family=Anton&family=Russo+One&family=Bodoni+Moda:ital,wght@0,600;0,800;1,600&family=Parisienne&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
 <style>
 :root{--me:#2f6fde;--paper:#fff7ee;--card:#fff;--ink:#1d2340;--muted:#5d6584;--line:#eadfce;--gold:#e0a21b;--ok:#17834c;
 --fun:"Baloo 2","Trebuchet MS",system-ui,sans-serif;--body:"Figtree",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color-scheme:light}
@@ -121,43 +121,68 @@ body{overflow-x:hidden}
 html[data-theme] .lede,html[data-theme] footer,html[data-theme] .links a{color:var(--onpaper)}
 html[data-theme] .tabs{background:var(--tabbg)}
 
-/* Madison: emo */
-html[data-theme=madison]{--me:#e0218a;--paper:#0a0a0e;--card:#16151d;--ink:#f0ecf5;--muted:#a79fb8;--line:#3b2b47;--onpaper:#bdb3cd;--tabbg:#0a0a0e;--fun:"Permanent Marker","Trebuchet MS",cursive;color-scheme:dark}
-html[data-theme=madison] body{background:#0a0a0e url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='150' height='150'><text x='12' y='42' font-size='26' opacity='.3'>🦇</text><text x='88' y='112' font-size='24' opacity='.28'>🖤</text><text x='98' y='36' font-size='16' opacity='.26'>💀</text><text x='20' y='120' font-size='18' opacity='.26'>🥀</text></svg>")}
-html[data-theme=madison] .top{background:linear-gradient(160deg,#2a1038,#000 70%);border-radius:0;border-bottom:12px solid;border-image:repeating-linear-gradient(90deg,#e0218a 0 14px,#000 14px 28px) 12}
-html[data-theme=madison] h1,html[data-theme=madison] h2,html[data-theme=madison] .tabs button{text-transform:lowercase;font-weight:400}
-html[data-theme=madison] .box,html[data-theme=madison] .ev{border-style:dashed;border-color:#6d2a5c}
-html[data-theme=madison] .tag.b{background:#23302a;color:#8fe0b0}html[data-theme=madison] .tag.f{background:#33291a;color:#f0c870}
+/* Madison: Paris, edited */
+html[data-theme=madison]{--me:#141414;--paper:#f4efe6;--card:#fffdf8;--ink:#141414;--muted:#6b655c;--line:#d9d2c4;--onpaper:#3a362f;--tabbg:#f4efe6;--gold:#b3001b;--fun:"Bodoni Moda","Playfair Display",Georgia,serif;color-scheme:light}
+html[data-theme=madison] body{background:#f4efe6}
+html[data-theme=madison] .top{background:#141414;color:#f4efe6;border-radius:0;border-bottom:1px solid #141414;box-shadow:0 6px 0 #f4efe6,0 7px 0 #141414}
+html[data-theme=madison] .top:after{display:none}
+html[data-theme=madison] .hi{font-style:italic;font-weight:600;font-size:36px}
+html[data-theme=madison] .sub{font-weight:400;letter-spacing:.3px}
+html[data-theme=madison] .count div{background:none;border:1px solid rgba(244,239,230,.5);border-radius:0}
+html[data-theme=madison] .count b{font-weight:600}
+html[data-theme=madison] .status{font-weight:400;font-style:italic}
+html[data-theme=madison] h2{font-weight:600;font-style:italic}
+html[data-theme=madison] .label{letter-spacing:3px;font-size:11px;color:#b3001b}
+html[data-theme=madison] .tabs button{border:1px solid #141414;border-radius:0;font-weight:600;background:transparent}
+html[data-theme=madison] .tabs button[aria-pressed=true]{background:#141414;color:#f4efe6}
+html[data-theme=madison] .box,html[data-theme=madison] .ev{border:1px solid #141414;border-radius:0}
+html[data-theme=madison] .ev .pic,html[data-theme=madison] .ev .tile{border-radius:0}
+html[data-theme=madison] .ev .t{color:#b3001b;font-weight:600}
+html[data-theme=madison] .chips button{border:1px solid #141414;border-radius:0}
+html[data-theme=madison] .dayhead{border-radius:0}
+html[data-theme=madison] .dayhead h2{font-size:32px}
+html[data-theme=madison] .sq{border:1px solid #141414;border-radius:0}
+html[data-theme=madison] .sq.free{color:#fff}
+html[data-theme=madison] .tag{border-radius:0}
+html[data-theme=madison] .phrase .fr,html[data-theme=madison] .seat .num{font-weight:600;font-style:italic}
+html[data-theme=madison] .links.full a{border-width:1px;border-radius:0}
+html[data-theme=madison] .stk{font-size:20px}
 
 /* Pearce: star of a teen comedy */
-html[data-theme=pearce]{--me:#e4002b;--paper:#ffd400;--card:#fff;--ink:#151515;--muted:#55524a;--line:#e6e0cf;--onpaper:#151515;--tabbg:#ffd400;--gold:#00b3ff;--fun:"Anton","Impact","Arial Narrow",sans-serif;color-scheme:light}
-html[data-theme=pearce] body{background:#ffd400 radial-gradient(rgba(0,0,0,.13) 2px,transparent 2.5px) 0 0/16px 16px}
-html[data-theme=pearce] .top{background:#151515;border-radius:0;border-bottom:10px solid #e4002b;transform:rotate(-1deg);margin-top:-8px;padding-top:56px}
-html[data-theme=pearce] .hi{color:#ffd400;letter-spacing:1px}
-html[data-theme=pearce] .count div{background:#ffd400;border-radius:4px}
+html[data-theme=pearce]{--me:#e4002b;--paper:#23252b;--card:#fff;--ink:#151515;--muted:#55524a;--line:#e6e0cf;--onpaper:#e9e6dc;--tabbg:#23252b;--gold:#00b3ff;--fun:"Anton","Impact","Arial Narrow",sans-serif;color-scheme:light}
+html[data-theme=pearce] body{background:#23252b radial-gradient(rgba(255,255,255,.07) 2px,transparent 2.5px) 0 0/16px 16px}
+html[data-theme=pearce] .top{background:#0e0f12;border-radius:0;border-bottom:10px solid #e4002b;transform:rotate(-1deg);margin-top:-8px;padding-top:56px}
+html[data-theme=pearce] .hi{color:#e2b93b;letter-spacing:1px}
+html[data-theme=pearce] .count div{background:#e2b93b;border-radius:4px}
 html[data-theme=pearce] .count b{color:#151515;font-weight:400}
 html[data-theme=pearce] .count small{color:#151515;font-weight:700}
 html[data-theme=pearce] h1,html[data-theme=pearce] h2,html[data-theme=pearce] .tabs button{text-transform:uppercase;font-weight:400;letter-spacing:.5px}
 html[data-theme=pearce] .label{text-transform:uppercase}
-html[data-theme=pearce] .tabs button{border:3px solid #151515;border-radius:6px;font-size:17px}
-html[data-theme=pearce] .tabs button[aria-pressed=true]{border-color:#151515}
-html[data-theme=pearce] .box{border:4px solid #151515;border-radius:6px;box-shadow:6px 6px 0 #151515}
+html[data-theme=pearce] .tabs button{border:3px solid #e2b93b;border-radius:6px;font-size:17px}
+html[data-theme=pearce] .tabs button[aria-pressed=true]{border-color:#e4002b}
+html[data-theme=pearce] .box{border:4px solid #151515;border-radius:6px;box-shadow:6px 6px 0 #e2b93b;background:#fbf8ef}
 html[data-theme=pearce] .box:nth-of-type(odd){transform:rotate(-.6deg)}
 html[data-theme=pearce] .box:nth-of-type(even){transform:rotate(.5deg)}
 html[data-theme=pearce] .ev{border:3px solid #151515;border-radius:6px}
-html[data-theme=pearce] .dayhead{border:4px solid #151515;border-radius:6px}
+html[data-theme=pearce] .dayhead{border:4px solid #e2b93b;border-radius:6px}
 html[data-theme=pearce] .phrase .fr,html[data-theme=pearce] .seat .num,html[data-theme=pearce] .ev .t,html[data-theme=pearce] .score,html[data-theme=pearce] .bingo{font-weight:400}
 html[data-theme=pearce] .lede{font-weight:600}
 
-/* Harper: unicorns */
-html[data-theme=harper]{--me:#c63fd6;--paper:#ffe9f6;--card:#fffaff;--ink:#4a2a66;--muted:#86689e;--line:#f3c9ee;--onpaper:#6a3f8a;--tabbg:rgba(255,226,244,.94);--fun:"Pacifico","Baloo 2",cursive;color-scheme:light}
-html[data-theme=harper] body{background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><text x='10' y='40' font-size='26' opacity='.5'>🦄</text><text x='96' y='70' font-size='18' opacity='.6'>✨</text><text x='30' y='120' font-size='22' opacity='.45'>🌈</text><text x='110' y='140' font-size='16' opacity='.6'>⭐</text><text x='70' y='24' font-size='14' opacity='.6'>💖</text></svg>"),linear-gradient(180deg,#ffd0ea,#e6dcff 35%,#d2f1ff 65%,#dcffe6);background-attachment:scroll,fixed}
-html[data-theme=harper] .top{background:linear-gradient(120deg,#ff8fcf,#ffb86b,#ffe66b,#8be28b,#6fd3ff,#b48bff);color:#4a2a66}
-html[data-theme=harper] .top .switch{background:rgba(255,255,255,.55);color:#4a2a66}
-html[data-theme=harper] .count div{background:rgba(255,255,255,.6)}
-html[data-theme=harper] h1,html[data-theme=harper] h2,html[data-theme=harper] .tabs button{font-weight:400}
-html[data-theme=harper] .box,html[data-theme=harper] .ev{border-color:#f0b6ea;box-shadow:0 4px 0 #f0b6ea}
-html[data-theme=harper] .sq.on{background:linear-gradient(135deg,#ff8fcf,#b48bff)}
+/* Harper: the pretty parts of Paris */
+html[data-theme=harper]{--me:#cf3f7a;--paper:#fdeaf0;--card:#fffdfb;--ink:#3d2a33;--muted:#8a6b78;--line:#f3c6d5;--onpaper:#6b3f52;--tabbg:rgba(253,234,240,.96);--gold:#c9a227;--fun:"Playfair Display",Georgia,serif;color-scheme:light}
+html[data-theme=harper] body{background:repeating-linear-gradient(90deg,#fde1ea 0 26px,#fff4f7 26px 52px)}
+html[data-theme=harper] .top{background:linear-gradient(180deg,#f7a8c4,#e36a9b);color:#fff;border-bottom:6px double #fff}
+html[data-theme=harper] .hi,html[data-theme=harper] .box h2,html[data-theme=harper] .dayhead h2,html[data-theme=harper] .phrase .fr{font-family:"Parisienne","Playfair Display",cursive;font-weight:400}
+html[data-theme=harper] .hi{font-size:44px}
+html[data-theme=harper] .box h2{font-size:34px}
+html[data-theme=harper] .dayhead h2{font-size:38px}
+html[data-theme=harper] .phrase .fr{font-size:40px}
+html[data-theme=harper] .count div{background:rgba(255,255,255,.3)}
+html[data-theme=harper] .box,html[data-theme=harper] .ev{border-color:#f3c6d5;border-radius:22px;box-shadow:0 4px 0 #f3c6d5}
+html[data-theme=harper] .box{background:#fffdfb linear-gradient(180deg,#eaf5ea 0 8px,transparent 8px)}
+html[data-theme=harper] .label{letter-spacing:2px}
+html[data-theme=harper] .tabs button{border-radius:999px}
+html[data-theme=harper] .sq.on{background:linear-gradient(135deg,#f58fb5,#cf3f7a)}
 
 /* Royce: sixth grade quest log */
 html[data-theme=royce]{--me:#b39dff;--paper:#0b0d1a;--card:#171b30;--ink:#eef0ff;--muted:#a3a9c9;--line:#343a66;--onpaper:#c9cdea;--tabbg:#0b0d1a;--gold:#39e75f;--fun:"Russo One","Trebuchet MS",sans-serif;color-scheme:dark}
@@ -196,25 +221,29 @@ var qs = new URLSearchParams(location.search);
 /* One theme per person. Dad gets the plain page. */
 var THEMES = {
   madison: {
-    badge: "🖤", hi: ["bonjour, i guess.", "bonsoir. it's dark, like my soul."],
-    sub: "xX_Madison_Xx. Nobody understands me. Especially in French.",
-    count: "until i am forced to have fun", tabs: ["me (ugh)", "days (so many)", "bingo (whatever)"],
-    yours: "Yours. Try to smile.", mine: "my stuff (do not touch)", seat: "The seat where I stare out the window",
-    phrase: "French, the language of sadness", next: "Next thing I have to do",
-    moodTitle: "today's mood",
-    moods: ["Misunderstood, with a 90% chance of eyeliner.", "My croissant is flaky. Like everyone I trusted.",
-      "Paris is the City of Light. I asked for the City of Dim.", "Writing a poem about a baguette. It's called \"Crust.\"",
-      "The Eiffel Tower sparkles. I do not.", "Wearing black until they invent something darker.",
-      "It's not a phase, Mom. It's a layover."],
-    listTitle: "now playing", list: [["Track 1", "Welcome to the Black Croissant"], ["Track 2", "I Write Sins Not Itineraries"],
-      ["Track 3", "Sugar, We're Goin' Down the Metro Stairs"], ["Track 4", "Misery Baguette"], ["Bonus", "Mom Saying \"Smile!\" (10 hour loop)"]],
-    days: ["My review: two black hearts out of five. Too much joy.", "Dear diary: they made me go outside again.",
-      "I'll be in the corner of every photo, looking away.", "Fine. This one looks okay. Don't tell anyone.",
-      "Scheduled sighing: 9:00, noon and 4:30.", "The rain understands me. The itinerary does not.",
-      "If anyone asks, I was dragged here.", "I'm only smiling because of the hot chocolate."],
-    bingo: "bingo. whatever.", win: "bingo. i guess.", free: "free, like my tears",
-    footer: "This page is not a phase.", stickers: ["💔", "🦇", "💀", "🥀", "⛓️", "🌧️", "🕷️", "🎸"], tap: "💔",
-    mascot: '<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="66" r="38" fill="#f3e6dc"/><ellipse cx="80" cy="68" rx="8" ry="6" fill="#111"/><circle cx="80" cy="68" r="2.6" fill="#fff"/><path d="M82 77q5 9 0 13q-5-4 0-13z" fill="#5bc8ff"/><path d="M54 92q9-7 18 0" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round"/><path d="M18 70C10 30 40 8 66 12c26 3 42 24 38 52-8-16-18-24-28-28 4 14-4 36-20 44-14 2-22-8-26-22-4 6-8 8-12 12z" fill="#111"/><path d="M52 20c-8 14-12 30-10 48" fill="none" stroke="#e0218a" stroke-width="5" stroke-linecap="round"/><path d="M30 100h60" stroke="#111" stroke-width="7" stroke-linecap="round"/><circle cx="60" cy="100" r="4" fill="#e0218a"/></svg>'
+    badge: "🕶️", hi: ["Bonjour, Madison.", "Bonsoir, Madison."],
+    sub: "Paris, edited. Vintage, Dior, good coffee, better lighting.",
+    count: "until Paris", tabs: ["Madison", "The edit", "Bingo"],
+    yours: "Yours", mine: "Your Paris", seat: "Your seat (up front, naturally)",
+    phrase: "French, said like you live here", next: "Next up",
+    moodTitle: "Note from Paris",
+    moods: ["Walk into every shop with \"bonjour\" and leave with \"merci, au revoir.\" That's how you get treated like a local.",
+      "Marais vintage runs small and sells fast. If it fits and you love it, don't do a lap first.",
+      "Some vintage shops here sell by the kilo. A good jacket weighs less than you'd think.",
+      "The Galerie Dior has a staircase lined with miniature Dior pieces, sorted by color. Phone out.",
+      "The grand staircase at the Palais Garnier is the best photo in Paris. Go up first, then shoot down.",
+      "Parisians dress in black, navy, cream and one good scarf. You already packed right.",
+      "Order \"un chocolat chaud\" at Carette or Angelina. It arrives thick as melted chocolate, because it is.",
+      "Place Vendôme on Christmas night: the jewelers' windows, the lights, nobody rushing."],
+    listTitle: "The shortlist", list: [["Dec 22", "Café Charlot, the Haut Marais"], ["Dec 26", "Galerie Dior, Avenue Montaigne"],
+      ["Dec 28", "Goyard, then Angelina"], ["Dec 29", "Vintage walks, Supreme, Dover Street Market, Stüssy"], ["The photo", "The Garnier staircase"]],
+    days: ["Wear the good coat today.", "Sunset is just before 5:00 PM. Plan the photo for 4:30.",
+      "Comfortable shoes. Cute ones.", "One café stop with the phone face down. Just watch people.",
+      "Leave room in the bag. You'll need it.", "Today's palette: black, cream, one red lip.",
+      "Find one thing nobody at home has.", "Take the photo, then put the phone away and look."],
+    bingo: "Bingo, but chic", win: "Très chic!", free: "Free: un café",
+    footer: "Paris looks good on you.", stickers: ["🕶️", "☕", "🥐", "👜", "📸", "🧥", "💄", "🖤"], tap: "🖤",
+    mascot: '<svg viewBox="0 0 120 120" aria-hidden="true"><path d="M26 60q0-36 34-36t34 36v50H26z" fill="#2a1a12"/><path d="M36 120q2-22 24-22t24 22z" fill="#fffdf8"/><path d="M37 108h46M36 115h48" stroke="#141414" stroke-width="3"/><rect x="53" y="86" width="14" height="14" fill="#f0d2bd"/><ellipse cx="60" cy="64" rx="25" ry="28" fill="#f3d9c6"/><path d="M35 58q4-22 25-22t25 22q-12-12-25-12T35 58z" fill="#2a1a12"/><ellipse cx="56" cy="30" rx="32" ry="13" fill="#b3001b" transform="rotate(-10 56 30)"/><path d="M58 16l3-8" stroke="#b3001b" stroke-width="4" stroke-linecap="round"/><g fill="#141414"><rect x="38" y="56" width="20" height="13" rx="6"/><rect x="62" y="56" width="20" height="13" rx="6"/><rect x="56" y="59" width="8" height="3"/></g><path d="M52 80q8 5 16 0q-8 7-16 0z" fill="#b3001b" stroke="#b3001b" stroke-width="2" stroke-linejoin="round"/></svg>'
   },
   pearce: {
     badge: "😎", hi: ["SUP, PARIS. IT'S PEARCE.", "TONIGHT'S THE NIGHT, PEARCE."],
@@ -245,23 +274,29 @@ var THEMES = {
     mascot: '<svg viewBox="0 0 120 120" aria-hidden="true"><path d="M22 58q-6-46 38-46t38 46q-8-20-20-24q-6 10-22 8t-22 2q-8 4-12 14z" fill="#5a3a1c"/><path d="M52 14q4-12 14-10q-6 4-4 12z" fill="#5a3a1c"/><circle cx="60" cy="66" r="36" fill="#f1c9a5"/><path d="M22 58q4-22 16-26q8 6 22 4t20-6q14 6 18 28q-6-14-16-18q-10 6-22 6t-24-4q-10 4-14 16z" fill="#5a3a1c"/><circle cx="46" cy="64" r="8" fill="#fff" stroke="#111" stroke-width="2"/><circle cx="74" cy="64" r="8" fill="#fff" stroke="#111" stroke-width="2"/><circle cx="48" cy="65" r="3.5" fill="#111"/><circle cx="76" cy="65" r="3.5" fill="#111"/><path d="M36 52l18-3" stroke="#3a2410" stroke-width="4" stroke-linecap="round"/><path d="M66 46l18 5" stroke="#3a2410" stroke-width="4" stroke-linecap="round"/><circle cx="34" cy="80" r="3.5" fill="#e4002b"/><circle cx="34" cy="80" r="1.2" fill="#fff"/><path d="M42 80q18 18 36 0z" fill="#fff" stroke="#111" stroke-width="3" stroke-linejoin="round"/><path d="M45 85h30" stroke="#8a8f98" stroke-width="2.5"/><path d="M51 82v6M57 82v6M63 82v6M69 82v6" stroke="#8a8f98" stroke-width="2.5"/><path d="M100 40q5 7 0 11q-5-4 0-11z" fill="#5bc8ff"/><path d="M28 108q32-14 64 0v12H28z" fill="#e4002b"/></svg>'
   },
   harper: {
-    badge: "🦄", hi: ["Bonjour, Princess Sparklehooves!", "Bonsoir, Princess Sparklehooves!"],
-    sub: "Harper, Royal Unicorn Ambassador to France. Glitter level: maximum.",
-    count: "until the magic takes off", tabs: ["Me ✨", "Magic days", "Glitter bingo"],
-    yours: "✨ Yours, Your Sparkliness ✨", mine: "My royal duties", seat: "Your throne in the sky",
-    phrase: "Unicorn French for today", next: "Next bit of magic",
-    moodTitle: "Unicorn name of the day",
-    moods: ["Princess Croissant Twinklehoof", "Lady Macaron von Glitterbottom", "Duchess Baguette Rainbowmane",
-      "Sparkle Fluffernutter the Third", "Queen Éclair Shimmerpants", "Countess Crêpe Stardust", "Miss Bonbon Moonbeam McFancy"],
-    listTitle: "Royal unicorn report", list: [["Glitter level", "Dangerously high"], ["Horn status", "Extra pointy"],
-      ["Rainbows spotted", "All of them"], ["Favorite food", "Anything pink"], ["Royal steed", "The Metro (it sparkles if you squint)"]],
-    days: ["Magic forecast: 100% chance of sparkles.", "Unicorn fact: a croissant is just a horn you can eat.",
-      "Today a rainbow leads straight to a bakery.", "Royal decree: everyone must skip at least once.",
-      "Glitter level today: dangerously high.", "Wave at the pigeons. They're tiny city unicorns.",
-      "Every macaron is a unicorn egg. Probably.", "Sparkle responsibly."],
-    bingo: "Glitter bingo", win: "MAGICAL!", free: "Free sparkle",
-    footer: "Made with 100% recycled glitter.", stickers: ["🦄", "🌈", "✨", "⭐", "💖", "🧁", "🎀", "🦋"], tap: "✨",
-    mascot: '<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="34" cy="46" r="11" fill="#ff8fcf"/><circle cx="24" cy="62" r="11" fill="#b48bff"/><circle cx="22" cy="80" r="10" fill="#6fd3ff"/><circle cx="28" cy="96" r="8" fill="#8be28b"/><path d="M38 50l-8-22 20 12z" fill="#fff" stroke="#e3b5ef" stroke-width="2"/><path d="M82 50l8-22-20 12z" fill="#fff" stroke="#e3b5ef" stroke-width="2"/><path d="M60 4l11 38H49z" fill="#ffd76a" stroke="#e0a21b" stroke-width="2" stroke-linejoin="round"/><path d="M55 22l11 5M52 32l16 6" stroke="#e0a21b" stroke-width="2"/><ellipse cx="60" cy="74" rx="35" ry="33" fill="#fff" stroke="#e3b5ef" stroke-width="2"/><path d="M42 72q6-8 12 0M66 72q6-8 12 0" fill="none" stroke="#4a2a66" stroke-width="3" stroke-linecap="round"/><path d="M41 69l-4-4M79 69l4-4" stroke="#4a2a66" stroke-width="2" stroke-linecap="round"/><circle cx="38" cy="86" r="7" fill="#ffb3d1" opacity=".75"/><circle cx="82" cy="86" r="7" fill="#ffb3d1" opacity=".75"/><path d="M51 90q9 9 18 0" fill="none" stroke="#4a2a66" stroke-width="3" stroke-linecap="round"/><text x="88" y="30" font-size="18">✨</text></svg>'
+    badge: "🎀", hi: ["Bonjour, Harper!", "Bonsoir, Harper!"],
+    sub: "Paris, the pretty parts: macarons, ballet, hot chocolate and one very good castle.",
+    count: "until Paris, chérie", tabs: ["Harper", "Pretty days", "Bingo"],
+    yours: "Yours, chérie", mine: "Your Paris", seat: "Your seat to Paris",
+    phrase: "Très chic French for today", next: "Next up",
+    moodTitle: "Paris secret of the day",
+    moods: ["The Jellycat Pâtisserie on Dec 26 is set up like a real pastry counter, and they box your plush like a cake.",
+      "Macaron rule: try a new flavor before you pick a favorite. Pistachio and raspberry go first.",
+      "At the Nutcracker on Christmas Eve, wait for the Sugar Plum Fairy in the second half. That's the famous music.",
+      "Angelina's hot chocolate is so thick it comes with its own bowl of whipped cream.",
+      "Galeries Lafayette puts a giant Christmas tree under its glass dome every year. Look straight up when you walk in.",
+      "Sleeping Beauty's castle at Disneyland Paris is pink, and a dragon lives in the cave underneath.",
+      "The Eiffel Tower sparkles for five minutes at the top of every hour after dark. Make a wish at the first sparkle.",
+      "Parisian girls tie a ribbon or a scarf on everything: ponytails, bags, wrists. Bring one."],
+    listTitle: "Harper's Paris list", list: [["Dec 23", "Disneyland (your pick)"], ["Dec 24", "The Nutcracker"],
+      ["Dec 26", "Jellycat Pâtisserie"], ["Dec 28", "Angelina hot chocolate"], ["Signature treat", "Macarons, any color"]],
+    days: ["Outfit check: add a bow.", "Today's treat goal: something pink.",
+      "Say \"bonjour\" to every shopkeeper. They love it.", "Find the prettiest door on the street and take its picture.",
+      "Hot chocolate counts as a meal in Paris. Almost.", "Pick one macaron flavor you've never tried.",
+      "Twirl once somewhere fancy.", "Collect one tiny souvenir today. Tiny ones are the chicest."],
+    bingo: "Bingo, très chic", win: "Magnifique!", free: "Free macaron",
+    footer: "Made with love and a little powdered sugar.", stickers: ["🎀", "🧁", "🥐", "🩰", "🎠", "🍫", "💗", "🌸"], tap: "💗",
+    mascot: '<svg viewBox="0 0 120 120" aria-hidden="true"><path d="M14 62q0-34 46-34t46 34z" fill="#f7a8c4" stroke="#cf3f7a" stroke-width="3" stroke-linejoin="round"/><path d="M12 62q6 8 12 0q6 8 12 0q6 8 12 0q6 8 12 0q6 8 12 0q6 8 12 0q6 8 12 0q6 8 12 0v14H12z" fill="#fff6e6" stroke="#e8c98a" stroke-width="2"/><path d="M14 78h92q0 30-46 30T14 78z" fill="#f7a8c4" stroke="#cf3f7a" stroke-width="3" stroke-linejoin="round"/><path d="M42 48q5-7 10 0M68 48q5-7 10 0" fill="none" stroke="#3d2a33" stroke-width="3" stroke-linecap="round"/><circle cx="36" cy="54" r="5" fill="#ff8fb3" opacity=".7"/><circle cx="84" cy="54" r="5" fill="#ff8fb3" opacity=".7"/><path d="M53 54q7 6 14 0" fill="none" stroke="#3d2a33" stroke-width="3" stroke-linecap="round"/><path d="M60 22L38 8v26zM60 22l22-14v26z" fill="#cf3f7a" stroke="#a82c60" stroke-width="2" stroke-linejoin="round"/><circle cx="60" cy="22" r="6" fill="#e36a9b" stroke="#a82c60" stroke-width="2"/></svg>'
   },
   royce: {
     badge: "🎮", hi: ["Player 1: Royce. Press start.", "Night mode unlocked, Royce."],
