@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My Paris</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Figtree:wght@400;600;700&family=Graduate&family=Pacifico&family=Permanent+Marker&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
 <style>
 :root{--me:#2f6fde;--paper:#fff7ee;--card:#fff;--ink:#1d2340;--muted:#5d6584;--line:#eadfce;--gold:#e0a21b;--ok:#17834c;
 --fun:"Baloo 2","Trebuchet MS",system-ui,sans-serif;--body:"Figtree",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color-scheme:light}
@@ -90,7 +90,85 @@ button{font:inherit;cursor:pointer}
 @keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
 footer{margin-top:30px;font-size:12px;color:var(--muted)}
 .links a{color:var(--me);font-weight:700}
-@media (prefers-reduced-motion:reduce){.bingo.show,.confetti i{animation:none}}
+/* ---------- kid themes ---------- */
+body{overflow-x:hidden}
+.wrap{position:relative;z-index:1}
+.box,.ev{position:relative}
+.top.themed{padding-right:122px;min-height:200px}
+.top.themed .hi{font-size:30px}
+.sub{font-weight:600;margin-top:6px;font-size:14px;line-height:1.3}
+.mascot{position:absolute;right:8px;bottom:8px;width:108px;height:108px;z-index:1;animation:bob 3s ease-in-out infinite}
+.mascot svg,.mini svg{width:100%;height:100%;display:block}
+.stk{position:absolute;top:-15px;right:-7px;font-size:26px;line-height:1;transform:rotate(14deg);pointer-events:none;filter:drop-shadow(0 2px 2px rgba(0,0,0,.3));z-index:2}
+.stk.l{right:auto;left:-7px;transform:rotate(-16deg)}
+.ev .stk{font-size:21px;top:-12px}
+.strip{display:flex;justify-content:space-around;font-size:26px;margin:8px 0 2px}
+.strip span{animation:bob 2.4s ease-in-out infinite}
+.strip span:nth-child(2n){animation-delay:.7s}
+.quip{display:flex;gap:12px;align-items:center}
+.quip .mini{flex:0 0 58px;width:58px;height:58px}
+.quip p{margin:0;font-weight:700;font-size:17px;line-height:1.3}
+.stats{margin:0;padding:0;list-style:none}
+.stats li{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.stats li b{text-align:right}
+.tapfx{position:fixed;z-index:60;pointer-events:none;font-size:24px;line-height:1;animation:rise .9s ease-out forwards}
+@keyframes rise{to{transform:translateY(-70px) scale(1.6);opacity:0}}
+@keyframes bob{50%{transform:translateY(-6px) rotate(3deg)}}
+.confetti i.emo{background:none!important;width:auto;height:auto;font-style:normal;font-size:22px}
+.names button span{display:block;font-size:26px;margin-bottom:4px}
+html[data-theme] .lede,html[data-theme] footer,html[data-theme] .links a{color:var(--onpaper)}
+html[data-theme] .tabs{background:var(--tabbg)}
+
+/* Madison: emo */
+html[data-theme=madison]{--me:#e0218a;--paper:#0a0a0e;--card:#16151d;--ink:#f0ecf5;--muted:#a79fb8;--line:#3b2b47;--onpaper:#bdb3cd;--tabbg:#0a0a0e;--fun:"Permanent Marker","Trebuchet MS",cursive;color-scheme:dark}
+html[data-theme=madison] body{background:#0a0a0e url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='150' height='150'><text x='12' y='42' font-size='26' opacity='.3'>🦇</text><text x='88' y='112' font-size='24' opacity='.28'>🖤</text><text x='98' y='36' font-size='16' opacity='.26'>💀</text><text x='20' y='120' font-size='18' opacity='.26'>🥀</text></svg>")}
+html[data-theme=madison] .top{background:linear-gradient(160deg,#2a1038,#000 70%);border-radius:0;border-bottom:12px solid;border-image:repeating-linear-gradient(90deg,#e0218a 0 14px,#000 14px 28px) 12}
+html[data-theme=madison] h1,html[data-theme=madison] h2,html[data-theme=madison] .tabs button{text-transform:lowercase;font-weight:400}
+html[data-theme=madison] .box,html[data-theme=madison] .ev{border-style:dashed;border-color:#6d2a5c}
+html[data-theme=madison] .tag.b{background:#23302a;color:#8fe0b0}html[data-theme=madison] .tag.f{background:#33291a;color:#f0c870}
+
+/* Pearce: jock */
+html[data-theme=pearce]{--me:#c8102e;--paper:#176a35;--card:#fff;--ink:#14213d;--muted:#52607a;--line:#dfe3ec;--onpaper:#f1fff1;--tabbg:#176a35;--gold:#ffc72c;--fun:"Graduate","Rockwell",serif;color-scheme:light}
+html[data-theme=pearce] body{background:repeating-linear-gradient(180deg,transparent 0 118px,rgba(255,255,255,.4) 118px 122px),repeating-linear-gradient(180deg,#176a35 0 60px,#1c7a3e 60px 120px)}
+html[data-theme=pearce] .top{background:#101010;border:5px solid #ffc72c;border-top:0}
+html[data-theme=pearce] .count div{background:#000;border:2px solid #333}
+html[data-theme=pearce] .count b{color:#ffc72c;font-family:"Courier New",monospace}
+html[data-theme=pearce] h1,html[data-theme=pearce] h2,html[data-theme=pearce] .tabs button,html[data-theme=pearce] .label{text-transform:uppercase;font-weight:400}
+html[data-theme=pearce] .box{border:3px solid #14213d;box-shadow:5px 5px 0 #ffc72c}
+html[data-theme=pearce] .ev{border:3px solid #14213d}
+html[data-theme=pearce] .lede{font-weight:600}
+
+/* Harper: unicorns */
+html[data-theme=harper]{--me:#c63fd6;--paper:#ffe9f6;--card:#fffaff;--ink:#4a2a66;--muted:#86689e;--line:#f3c9ee;--onpaper:#6a3f8a;--tabbg:rgba(255,226,244,.94);--fun:"Pacifico","Baloo 2",cursive;color-scheme:light}
+html[data-theme=harper] body{background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><text x='10' y='40' font-size='26' opacity='.5'>🦄</text><text x='96' y='70' font-size='18' opacity='.6'>✨</text><text x='30' y='120' font-size='22' opacity='.45'>🌈</text><text x='110' y='140' font-size='16' opacity='.6'>⭐</text><text x='70' y='24' font-size='14' opacity='.6'>💖</text></svg>"),linear-gradient(180deg,#ffd0ea,#e6dcff 35%,#d2f1ff 65%,#dcffe6);background-attachment:scroll,fixed}
+html[data-theme=harper] .top{background:linear-gradient(120deg,#ff8fcf,#ffb86b,#ffe66b,#8be28b,#6fd3ff,#b48bff);color:#4a2a66}
+html[data-theme=harper] .top .switch{background:rgba(255,255,255,.55);color:#4a2a66}
+html[data-theme=harper] .count div{background:rgba(255,255,255,.6)}
+html[data-theme=harper] h1,html[data-theme=harper] h2,html[data-theme=harper] .tabs button{font-weight:400}
+html[data-theme=harper] .box,html[data-theme=harper] .ev{border-color:#f0b6ea;box-shadow:0 4px 0 #f0b6ea}
+html[data-theme=harper] .sq.on{background:linear-gradient(135deg,#ff8fcf,#b48bff)}
+
+/* Royce: the boss with the big brain */
+html[data-theme=royce]{--me:#12306b;--paper:#0e1930;--card:#fbf7ea;--ink:#16213a;--muted:#5a6276;--line:#d9cfae;--onpaper:#eadfbd;--tabbg:#0e1930;--gold:#c9a227;--fun:"Playfair Display",Georgia,serif;color-scheme:light}
+html[data-theme=royce] body{background:#0e1930 repeating-linear-gradient(90deg,transparent 0 22px,rgba(201,162,39,.25) 22px 23px)}
+html[data-theme=royce] .top{background:linear-gradient(180deg,#17306a,#0b1630);border:4px double #c9a227;border-top:0}
+html[data-theme=royce] .box,html[data-theme=royce] .ev{border:1px solid #d9cfae;border-radius:6px;box-shadow:0 4px 0 #c9a227}
+html[data-theme=royce] .label{letter-spacing:2px}
+html[data-theme=royce] .tabs button{border-radius:6px}
+html[data-theme=royce] .tabs button[aria-pressed=true],html[data-theme=royce] .chips button[aria-pressed=true]{background:#c9a227;border-color:#c9a227;color:#16213a}
+html[data-theme=royce] .chips button[aria-pressed=true] small{color:#16213a}
+html[data-theme=royce] .dayhead{border-radius:6px;border:2px solid #c9a227}
+
+/* Mom: monogram everything */
+html[data-theme=sarah]{--me:#6b4226;--paper:#4a2c1a;--card:#fbf4e6;--ink:#33200f;--muted:#7a6248;--line:#dcc79e;--onpaper:#ecd9ad;--tabbg:#4a2c1a;--gold:#c9a66b;--fun:"Playfair Display",Georgia,serif;color-scheme:light}
+html[data-theme=sarah] body{background:#4a2c1a url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='96' height='96' fill='%23c9a66b' opacity='.55'><text x='10' y='30' font-family='Georgia,serif' font-size='20' font-weight='700'>SK</text><text x='58' y='78' font-family='Georgia,serif' font-size='20' font-weight='700'>SK</text><path d='M72 14l5 9-5 9-5-9zM24 62l5 9-5 9-5-9z'/><circle cx='72' cy='23' r='2' fill='%234a2c1a'/><circle cx='24' cy='71' r='2' fill='%234a2c1a'/><path d='M48 42l3 3-3 3-3-3zM0 90l3 3-3 3-3-3zM96 90l3 3-3 3-3-3zM0 -6l3 3-3 3M96 0l-3 3 3 3'/></svg>")}
+html[data-theme=sarah] .top{background:linear-gradient(180deg,#6b4226,#3a2114);border:4px solid #c9a66b;border-top:0;color:#f6e7c4}
+html[data-theme=sarah] .box,html[data-theme=sarah] .ev{border:2px solid #c9a66b;border-radius:10px;box-shadow:0 4px 0 #2e1a0e}
+html[data-theme=sarah] .label{letter-spacing:2px}
+html[data-theme=sarah] .tabs button[aria-pressed=true],html[data-theme=sarah] .chips button[aria-pressed=true]{background:#c9a66b;border-color:#c9a66b;color:#33200f}
+html[data-theme=sarah] .chips button[aria-pressed=true] small{color:#33200f}
+html[data-theme=sarah] .dayhead{border:2px solid #c9a66b}
+@media (prefers-reduced-motion:reduce){.bingo.show,.confetti i,.mascot,.strip span,.tapfx{animation:none}}
 </style></head>
 <body><div class="wrap" id="app"></div>
 <script>
@@ -98,6 +176,133 @@ var D = {"people": [{"id": "madison", "name": "Madison", "color": "#d23f78", "ki
 var ICONS = {"plane": "<path d=\"M2.5 13.5 21 6l-2.6 4.2L10 14l-1 5-2-.3.2-4.2-4.7-1Z\"/>", "van": "<path d=\"M3 7h11l4 4h3v5h-2a2 2 0 0 1-4 0H9a2 2 0 0 1-4 0H3Z\"/>", "food": "<path d=\"M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M16 3c-2 1-3 4-3 7h3v11\"/>", "home": "<path d=\"M3 11 12 4l9 7M5 10v10h14V10\"/>", "go": "<path d=\"M5 12h13M13 6l6 6-6 6\"/>", "star": "<path d=\"m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z\"/>"};
 var app = document.getElementById("app");
 var qs = new URLSearchParams(location.search);
+
+/* One theme per kid. Mom and Dad get the plain page. */
+var THEMES = {
+  madison: {
+    badge: "🖤", hi: ["bonjour, i guess.", "bonsoir. it's dark, like my soul."],
+    sub: "xX_Madison_Xx. Nobody understands me. Especially in French.",
+    count: "until i am forced to have fun", tabs: ["me (ugh)", "days (so many)", "bingo (whatever)"],
+    yours: "Yours. Try to smile.", mine: "my stuff (do not touch)", seat: "The seat where I stare out the window",
+    phrase: "French, the language of sadness", next: "Next thing I have to do",
+    moodTitle: "today's mood",
+    moods: ["Misunderstood, with a 90% chance of eyeliner.", "My croissant is flaky. Like everyone I trusted.",
+      "Paris is the City of Light. I asked for the City of Dim.", "Writing a poem about a baguette. It's called \"Crust.\"",
+      "The Eiffel Tower sparkles. I do not.", "Wearing black until they invent something darker.",
+      "It's not a phase, Mom. It's a layover."],
+    listTitle: "now playing", list: [["Track 1", "Welcome to the Black Croissant"], ["Track 2", "I Write Sins Not Itineraries"],
+      ["Track 3", "Sugar, We're Goin' Down the Metro Stairs"], ["Track 4", "Misery Baguette"], ["Bonus", "Mom Saying \"Smile!\" (10 hour loop)"]],
+    days: ["My review: two black hearts out of five. Too much joy.", "Dear diary: they made me go outside again.",
+      "I'll be in the corner of every photo, looking away.", "Fine. This one looks okay. Don't tell anyone.",
+      "Scheduled sighing: 9:00, noon and 4:30.", "The rain understands me. The itinerary does not.",
+      "If anyone asks, I was dragged here.", "I'm only smiling because of the hot chocolate."],
+    bingo: "bingo. whatever.", win: "bingo. i guess.", free: "free, like my tears",
+    footer: "This page is not a phase.", stickers: ["💔", "🦇", "💀", "🥀", "⛓️", "🌧️", "🕷️", "🎸"], tap: "💔",
+    mascot: '<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="66" r="38" fill="#f3e6dc"/><ellipse cx="80" cy="68" rx="8" ry="6" fill="#111"/><circle cx="80" cy="68" r="2.6" fill="#fff"/><path d="M82 77q5 9 0 13q-5-4 0-13z" fill="#5bc8ff"/><path d="M54 92q9-7 18 0" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round"/><path d="M18 70C10 30 40 8 66 12c26 3 42 24 38 52-8-16-18-24-28-28 4 14-4 36-20 44-14 2-22-8-26-22-4 6-8 8-12 12z" fill="#111"/><path d="M52 20c-8 14-12 30-10 48" fill="none" stroke="#e0218a" stroke-width="5" stroke-linecap="round"/><path d="M30 100h60" stroke="#111" stroke-width="7" stroke-linecap="round"/><circle cx="60" cy="100" r="4" fill="#e0218a"/></svg>'
+  },
+  pearce: {
+    badge: "💪", hi: ["LET'S GOOO, PEARCE!!!", "BIG NIGHT, BIG GUY!!!"],
+    sub: "Varsity captain of Team Croissant. Never skips bread day.",
+    count: "UNTIL KICKOFF IN TAMPA", tabs: ["MVP", "GAME DAYS", "BINGO BOWL"],
+    yours: "Your play, champ", mine: "THE PLAYBOOK", seat: "Your spot on the bench",
+    phrase: "Trash talk, but in French", next: "Next play",
+    moodTitle: "COACH SAYS",
+    moods: ["Versailles is 8 kilometers of walking. That's leg day, bro.", "The Louvre has 35,000 works of art. We're doing a speed run.",
+      "Stretch before the Metro stairs. Nobody pulls a hammy on my watch.", "A baguette is just a protein bar that believes in itself.",
+      "Flex in the Hall of Mirrors. 357 mirrors. 357 angles.", "No days off. Except the ten days we're taking off.",
+      "Carry Mom's suitcase up the stairs. Three sets. No spotter."],
+    listTitle: "SCOUTING REPORT", list: [["Position", "Starting snack back"], ["Bench press", "One suitcase (Mom's)"],
+      ["Dash to the bakery", "4.3 seconds"], ["Protein today", "0 g. Croissants are carbs, bro."], ["Hydration", "Orangina counts"], ["Weakness", "Museums. Also bedtime."]],
+    days: ["Game plan: eat, flex, repeat.", "Pregame meal: one croissant. Fine, three.", "Today's opponent: stairs. So many stairs.",
+      "Leave it all on the field. The field is France.", "Halftime snack is not optional.", "Somebody film this for the highlight reel.",
+      "Two-a-days: lunch and second lunch.", "Win the day. Then win dessert."],
+    bingo: "BINGO BOWL", win: "TOUCHDOWN!", free: "FREE: FLEX",
+    footer: "Sponsored by carbs.", stickers: ["🏈", "💪", "🏆", "🥇", "🏀", "👟", "🧃", "🔥"], tap: "💪",
+    mascot: '<svg viewBox="0 0 120 120" aria-hidden="true"><path d="M26 50q2-38 34-38t34 38z" fill="#6b4423"/><circle cx="60" cy="64" r="35" fill="#f1c9a5"/><rect x="24" y="40" width="72" height="14" rx="5" fill="#c8102e"/><rect x="24" y="45" width="72" height="4" fill="#fff"/><circle cx="46" cy="64" r="4" fill="#111"/><circle cx="74" cy="64" r="4" fill="#111"/><rect x="38" y="71" width="16" height="5" rx="2" fill="#111"/><rect x="66" y="71" width="16" height="5" rx="2" fill="#111"/><path d="M42 82q18 20 36 0z" fill="#fff" stroke="#111" stroke-width="3" stroke-linejoin="round"/><path d="M98 46q4 6 0 9q-4-3 0-9z" fill="#5bc8ff"/><path d="M106 60q4 6 0 9q-4-3 0-9z" fill="#5bc8ff"/><text x="0" y="116" font-size="30">💪</text><text x="86" y="116" font-size="28">🏆</text></svg>'
+  },
+  harper: {
+    badge: "🦄", hi: ["Bonjour, Princess Sparklehooves!", "Bonsoir, Princess Sparklehooves!"],
+    sub: "Harper, Royal Unicorn Ambassador to France. Glitter level: maximum.",
+    count: "until the magic takes off", tabs: ["Me ✨", "Magic days", "Glitter bingo"],
+    yours: "✨ Yours, Your Sparkliness ✨", mine: "My royal duties", seat: "Your throne in the sky",
+    phrase: "Unicorn French for today", next: "Next bit of magic",
+    moodTitle: "Unicorn name of the day",
+    moods: ["Princess Croissant Twinklehoof", "Lady Macaron von Glitterbottom", "Duchess Baguette Rainbowmane",
+      "Sparkle Fluffernutter the Third", "Queen Éclair Shimmerpants", "Countess Crêpe Stardust", "Miss Bonbon Moonbeam McFancy"],
+    listTitle: "Royal unicorn report", list: [["Glitter level", "Dangerously high"], ["Horn status", "Extra pointy"],
+      ["Rainbows spotted", "All of them"], ["Favorite food", "Anything pink"], ["Royal steed", "The Metro (it sparkles if you squint)"]],
+    days: ["Magic forecast: 100% chance of sparkles.", "Unicorn fact: a croissant is just a horn you can eat.",
+      "Today a rainbow leads straight to a bakery.", "Royal decree: everyone must skip at least once.",
+      "Glitter level today: dangerously high.", "Wave at the pigeons. They're tiny city unicorns.",
+      "Every macaron is a unicorn egg. Probably.", "Sparkle responsibly."],
+    bingo: "Glitter bingo", win: "MAGICAL!", free: "Free sparkle",
+    footer: "Made with 100% recycled glitter.", stickers: ["🦄", "🌈", "✨", "⭐", "💖", "🧁", "🎀", "🦋"], tap: "✨",
+    mascot: '<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="34" cy="46" r="11" fill="#ff8fcf"/><circle cx="24" cy="62" r="11" fill="#b48bff"/><circle cx="22" cy="80" r="10" fill="#6fd3ff"/><circle cx="28" cy="96" r="8" fill="#8be28b"/><path d="M38 50l-8-22 20 12z" fill="#fff" stroke="#e3b5ef" stroke-width="2"/><path d="M82 50l8-22-20 12z" fill="#fff" stroke="#e3b5ef" stroke-width="2"/><path d="M60 4l11 38H49z" fill="#ffd76a" stroke="#e0a21b" stroke-width="2" stroke-linejoin="round"/><path d="M55 22l11 5M52 32l16 6" stroke="#e0a21b" stroke-width="2"/><ellipse cx="60" cy="74" rx="35" ry="33" fill="#fff" stroke="#e3b5ef" stroke-width="2"/><path d="M42 72q6-8 12 0M66 72q6-8 12 0" fill="none" stroke="#4a2a66" stroke-width="3" stroke-linecap="round"/><path d="M41 69l-4-4M79 69l4-4" stroke="#4a2a66" stroke-width="2" stroke-linecap="round"/><circle cx="38" cy="86" r="7" fill="#ffb3d1" opacity=".75"/><circle cx="82" cy="86" r="7" fill="#ffb3d1" opacity=".75"/><path d="M51 90q9 9 18 0" fill="none" stroke="#4a2a66" stroke-width="3" stroke-linecap="round"/><text x="88" y="30" font-size="18">✨</text></svg>'
+  },
+  royce: {
+    badge: "🧠", hi: ["Good morning, Mr. Karriker. Sir.", "Working late again, Mr. Karriker?"],
+    sub: "Royce Karriker, Chief Executive Officer of Being Right. Brain size: extra large. Nap time: declined.",
+    count: "until the company jet leaves Tampa", tabs: ["My office", "Agenda", "KPI bingo"],
+    yours: "Action item: yours, boss", mine: "Deals I closed", seat: "Your corner office in the sky",
+    phrase: "Business French for today", next: "Next on my calendar",
+    moodTitle: "Memo from the big brain",
+    moods: ["Big brain fact: the Eiffel Tower gets about 15 centimeters taller in summer, when the iron heats up. I already knew that.",
+      "Big brain fact: the Mona Lisa is only 77 by 53 centimeters. I have requested a bigger one.",
+      "Big brain fact: the Catacombs hold about six million Parisians. None of them report to me yet.",
+      "Big brain fact: the Hall of Mirrors has 357 mirrors. I look sharp in all of them.",
+      "Memo to staff: the bottle on my desk is chocolate milk. It is for business.",
+      "Per my last email: the ramen crawl was my idea. You're welcome.",
+      "Quarterly goal: be right about everything. Status: ahead of schedule."],
+    listTitle: "Quarterly report", list: [["Croissants acquired", "Up 300%"], ["Bedtime", "Under negotiation"],
+      ["Times I was right", "All of them"], ["Direct reports", "Madison, Pearce, Harper (they don't know yet)"], ["Brain", "Too big for the hat"]],
+    days: ["Executive summary: pastries up, bedtime down. Strong quarter.", "Agenda approved by the big brain.",
+      "I have a 9:00 with a pastry. Hold my calls.", "Let's circle back after snack time.",
+      "Org chart: Mom has the tickets, Dad has the bags, I have the ideas.", "This meeting could have been a croissant.",
+      "Reminder: I am the boss of this operation.", "Action items: see everything, know everything, be right."],
+    bingo: "KPI bingo", win: "PROMOTED!", free: "Free: nap (declined)",
+    footer: "Approved by the office of the CEO.", stickers: ["🧠", "💼", "🍼", "📈", "👔", "☕", "📎", "💡"], tap: "💡",
+    mascot: '<svg viewBox="0 0 120 120" aria-hidden="true"><path d="M14 120q4-30 46-30t46 30z" fill="#12306b"/><path d="M46 92l14 12 14-12-14-6z" fill="#fff"/><path d="M60 98l-6 7 6 15 6-15z" fill="#c8102e"/><g fill="#ff9fb6" stroke="#d9607f" stroke-width="2"><circle cx="38" cy="34" r="20"/><circle cx="70" cy="28" r="24"/><circle cx="92" cy="48" r="17"/><circle cx="26" cy="56" r="16"/><circle cx="60" cy="56" r="28"/></g><path d="M34 26q8-8 14 2M64 14q10 0 12 10M84 42q8 2 6 12M22 54q6-6 12 0M52 34q8 6 16 0" fill="none" stroke="#d9607f" stroke-width="2.5" stroke-linecap="round"/><g fill="#fff" stroke="#16213a" stroke-width="3"><circle cx="48" cy="58" r="10"/><circle cx="74" cy="58" r="10"/></g><path d="M58 58h6" stroke="#16213a" stroke-width="3"/><circle cx="48" cy="58" r="3" fill="#16213a"/><circle cx="74" cy="58" r="3" fill="#16213a"/><circle cx="61" cy="78" r="8" fill="#ffd76a" stroke="#b8860b" stroke-width="2"/><circle cx="61" cy="78" r="3" fill="#fff" stroke="#b8860b" stroke-width="1.5"/></svg>'
+  },
+  sarah: {
+    badge: "👜", hi: ["Bonjour, Madame Vuitton.", "Bonsoir, Madame Vuitton."],
+    sub: "Sarah, Chief Handbag Officer. Luggage: matching. Budget: don't ask.",
+    count: "until the trunks are loaded", tabs: ["Moi", "The itinerary", "Le bingo"],
+    yours: "Yours, madame", mine: "My appointments", seat: "Your seat (the bag gets its own)",
+    phrase: "French for the boutique", next: "Next appointment",
+    moodTitle: "Today's excuse",
+    moods: ["It's not a purchase. It's a souvenir with a zipper.", "The pickup at Pont Neuf is a cultural visit.",
+      "It was on the list. I wrote the list.", "Technically it's an investment.", "The bag needed a friend.",
+      "If it fits in the suitcase, it didn't happen.", "It pays for itself in compliments."],
+    listTitle: "Handbag report", list: [["Bags leaving Tampa", "One"], ["Bags coming home", "More than one"],
+      ["Credit card", "Warm to the touch"], ["Dad's opinion", "Not requested"], ["Real reason for the trip", "2 rue du Pont Neuf"]],
+    days: ["Dress code: Louis Vuitton, head to toe.", "Is there a Louis Vuitton near this? There is always one near this.",
+      "Today's plan fits in a Neverfull. Everything does.", "Walk past the window slowly. Then walk past it again.",
+      "Reminder: the dust bag is also a souvenir.", "Tell Dad it was on sale. It is never on sale.",
+      "A museum is just a boutique where nothing is for sale.", "Monogram count so far: not enough."],
+    bingo: "Le bingo", win: "SOLD!", free: "Free tote",
+    footer: "Hand-stitched in the 3rd arrondissement. Not really.", stickers: ["👜", "🛍️", "🧳", "💳", "🥂", "👠", "💎", "👛"], tap: "👜",
+    mascot: '<svg viewBox="0 0 120 120" aria-hidden="true"><path d="M38 50q0-34 22-34t22 34" fill="none" stroke="#c9a66b" stroke-width="7" stroke-linecap="round"/><path d="M16 48h88l8 60q0 8-8 8H16q-8 0-8-8z" fill="#5a3620" stroke="#c9a66b" stroke-width="3" stroke-linejoin="round"/><g fill="#c9a66b"><path d="M24 60l4 5-4 5-4-5zM96 60l4 5-4 5-4-5zM24 98l4 5-4 5-4-5zM96 98l4 5-4 5-4-5zM60 100l4 5-4 5-4-5z"/></g><text x="60" y="66" font-size="13" font-family="Georgia,serif" font-weight="700" fill="#c9a66b" text-anchor="middle">SK</text><rect x="52" y="44" width="16" height="9" rx="2" fill="#e8c98a" stroke="#8a6a2f" stroke-width="1.5"/><g fill="#111"><rect x="30" y="70" width="24" height="14" rx="6"/><rect x="66" y="70" width="24" height="14" rx="6"/><rect x="52" y="74" width="16" height="3"/></g><path d="M50 94q10 8 20 0q-10 3-20 0z" fill="#d81e5b" stroke="#d81e5b" stroke-width="2" stroke-linejoin="round"/></svg>'
+  }
+};
+var TH = null;
+function strip(n) { return h("div", { class: "strip", "aria-hidden": "true" }, TH.stickers.slice(n, n + 5).concat(TH.stickers.slice(0, Math.max(0, n - 3))).map(function (s) { return h("span", { text: s }); })); }
+function quip(title, text) {
+  return h("div", { class: "box" }, h("div", { class: "label", text: title }),
+    h("div", { class: "quip" }, h("div", { class: "mini", html: TH.mascot }), h("p", { text: text })));
+}
+function decorate() {
+  var n = 0;
+  Array.prototype.forEach.call(document.querySelectorAll(".box, .ev"), function (el, i) {
+    if (el.classList.contains("ev") && (i % 2 || el.parentNode.classList.contains("nextup"))) return;
+    el.appendChild(h("span", { class: "stk" + (n % 2 ? " l" : ""), "aria-hidden": "true", text: TH.stickers[n % TH.stickers.length] }));
+    n++;
+  });
+}
+document.addEventListener("pointerdown", function (e) {
+  if (!TH || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
+  var s = h("span", { class: "tapfx", "aria-hidden": "true", style: "left:" + (e.clientX - 12) + "px;top:" + (e.clientY - 12) + "px", text: TH.tap });
+  document.body.appendChild(s); setTimeout(function () { s.remove(); }, 900);
+});
 function h(tag, attrs) {
   var el = document.createElement(tag);
   for (var k in attrs || {}) {
@@ -129,18 +334,26 @@ var tab = "home", dayPick = null;
 function render() {
   app.innerHTML = "";
   var p = person(me);
+  TH = p ? (THEMES[p.id] || null) : null;
+  if (TH) { document.documentElement.setAttribute("data-theme", p.id); document.documentElement.style.removeProperty("--me"); }
+  else document.documentElement.removeAttribute("data-theme");
   if (!p) return renderPicker();
-  document.documentElement.style.setProperty("--me", p.color);
+  if (!TH) document.documentElement.style.setProperty("--me", p.color);
   var now = parisNow();
   app.appendChild(topBox(p, now));
-  var tabs = h("div", { class: "tabs" }, [["home", "Me"], ["days", "Days"], ["bingo", "Bingo"]].map(function (t) {
+  var names = TH ? TH.tabs : ["Me", "Days", "Bingo"];
+  var tabs = h("div", { class: "tabs" }, [["home", names[0]], ["days", names[1]], ["bingo", names[2]]].map(function (t) {
     return h("button", { "aria-pressed": String(tab === t[0]), onclick: function () { tab = t[0]; render(); window.scrollTo(0, 0); } }, t[1]);
   }));
   app.appendChild(tabs);
+  if (TH) app.appendChild(strip(0));
   if (tab === "home") renderHome(p, now);
   if (tab === "days") renderDays(p, now);
   if (tab === "bingo") renderBingo(p);
-  app.appendChild(h("footer", null, h("p", { class: "links" }, "Grown-up version: ", h("a", { href: "./" }, "the full trip page"), " · ", h("a", { href: "timeline.html" }, "timeline"))));
+  if (TH) app.appendChild(strip(3));
+  app.appendChild(h("footer", null, TH ? h("p", { text: TH.footer }) : null,
+    h("p", { class: "links" }, "Grown-up version: ", h("a", { href: "./" }, "the full trip page"), " · ", h("a", { href: "timeline.html" }, "timeline"))));
+  if (TH) decorate();
 }
 
 function renderPicker() {
@@ -149,22 +362,26 @@ function renderPicker() {
     h("h1", { text: "Who's looking?" }),
     h("p", { text: "Tap your name. Your phone will remember you." }),
     h("div", { class: "names" }, D.people.map(function (p) {
-      return h("button", { class: p.kid ? null : "grown", style: "background:" + p.color, onclick: function () { me = p.id; store("who", me); tab = "home"; render(); } }, p.name);
+      return h("button", { class: p.kid ? null : "grown", style: "background:" + p.color, onclick: function () { me = p.id; store("who", me); tab = "home"; render(); } },
+        THEMES[p.id] ? h("span", { "aria-hidden": "true", text: THEMES[p.id].badge }) : null, p.name);
     }))));
 }
 
 function topBox(p, now) {
   var start = new Date(D.takeoff), end = new Date(D.home), t = now.real;
-  var box = h("div", { class: "top" },
+  var late = ((t >= start && t < end) ? now.mins / 60 : t.getHours()) >= 18;
+  var box = h("div", { class: "top" + (TH ? " themed" : "") },
     h("button", { class: "switch", onclick: function () { me = null; store("who", null); render(); } }, "Not " + p.name + "?"),
-    h("h1", { class: "hi", text: (((t >= start && t < end) ? now.mins / 60 : t.getHours()) >= 18 ? "Bonsoir, " : "Bonjour, ") + p.name + "!" }));
+    h("h1", { class: "hi", text: TH ? TH.hi[late ? 1 : 0] : (late ? "Bonsoir, " : "Bonjour, ") + p.name + "!" }),
+    TH ? h("div", { class: "sub", text: TH.sub }) : null,
+    TH ? h("div", { class: "mascot", html: TH.mascot }) : null);
   if (t < start) {
     var s = Math.floor((start - t) / 1000), d = Math.floor(s / 86400), hr = Math.floor(s % 86400 / 3600), mi = Math.floor(s % 3600 / 60);
     box.appendChild(h("div", { class: "count" },
       h("div", null, h("b", { text: String(d) }), h("small", { text: d === 1 ? "day" : "days" })),
       h("div", null, h("b", { text: String(hr) }), h("small", { text: "hours" })),
       h("div", null, h("b", { text: String(mi) }), h("small", { text: "minutes" }))));
-    box.appendChild(h("div", { class: "status", text: "until wheels up in Tampa" }));
+    box.appendChild(h("div", { class: "status", text: TH ? TH.count : "until wheels up in Tampa" }));
   } else if (t < end) {
     var idx = D.days.map(function (x) { return x.date; }).indexOf(now.date);
     box.appendChild(h("div", { class: "status", text: idx >= 0 ? "Day " + (idx + 1) + " of " + D.days.length + ": " + D.days[idx].title : "Somewhere over the ocean" }));
@@ -179,7 +396,7 @@ function evCard(e, p, extraCls) {
   var pic = e.img ? h("img", { class: "pic", src: e.img, alt: "", loading: "lazy" })
                   : h("div", { class: "tile", html: '<svg viewBox="0 0 24 24" aria-hidden="true">' + ICONS[e.kind] + "</svg>" });
   var tags = [];
-  if (yours) tags.push(h("span", { class: "tag y", text: "This one's yours" }));
+  if (yours) tags.push(h("span", { class: "tag y", text: TH ? TH.yours : "This one's yours" }));
   if (e.booked) tags.push(h("span", { class: "tag b", text: "Booked" }));
   else if (e.badge && e.badge !== "Plan B") tags.push(h("span", { class: "tag f", text: e.badge }));
   return h("div", { class: "ev" + (yours ? " yours" : "") + (extraCls ? " " + extraCls : "") }, pic,
@@ -203,22 +420,25 @@ function renderHome(p, now) {
   var nx = nextEvent(now);
   if (nx) {
     var when = nx.day.date === now.date ? "Today" : nx.day.dow + ", " + nx.day.mon + " " + nx.day.num;
-    app.appendChild(h("div", { class: "box nextup" }, h("div", { class: "label", text: "Next up · " + when }), evCard(nx.ev, p)));
+    app.appendChild(h("div", { class: "box nextup" }, h("div", { class: "label", text: (TH ? TH.next : "Next up") + " · " + when }), evCard(nx.ev, p)));
   }
+  if (TH) app.appendChild(quip(TH.moodTitle, TH.moods[Math.floor(now.real / 86400000) % TH.moods.length]));
   var seat = D.seats[p.id];
   if (seat) {
-    app.appendChild(h("div", { class: "box" }, h("div", { class: "label", text: "Your seat to Amsterdam" }),
+    app.appendChild(h("div", { class: "box" }, h("div", { class: "label", text: TH ? TH.seat : "Your seat to Amsterdam" }),
       h("div", { class: "seat" }, h("div", { class: "num", text: seat }),
         h("div", null, h("b", { text: "Delta DL0236, Sun Dec 20, 5:00 PM" }), h("div", { class: "w", text: D.seatNote[p.id] || "" })))));
   }
   var mine = [];
   D.days.forEach(function (d) { d.events.forEach(function (e) { if (e.mentions.indexOf(p.id) >= 0) mine.push([d, e]); }); });
   if (mine.length) {
-    app.appendChild(h("div", { class: "box mine" }, h("h2", { text: "Your stuff" }),
+    app.appendChild(h("div", { class: "box mine" }, h("h2", { text: TH ? TH.mine : "Your stuff" }),
       h("ul", null, mine.map(function (x) { return h("li", null, h("b", { text: x[0].dow.slice(0, 3) + " " + x[0].mon + " " + x[0].num + ", " + x[1].time + ": " }), x[1].title + (x[1].mentionText.indexOf(x[1].title) >= 0 ? "" : ". " + x[1].mentionText)); }))));
   }
+  if (TH) app.appendChild(h("div", { class: "box" }, h("h2", { text: TH.listTitle }),
+    h("ul", { class: "stats" }, TH.list.map(function (r) { return h("li", null, h("span", { text: r[0] }), h("b", { text: r[1] })); }))));
   var i = Math.floor(now.real / 86400000) % D.words.length, w = D.words[i];
-  app.appendChild(h("div", { class: "box phrase" }, h("div", { class: "label", text: "French for today" }),
+  app.appendChild(h("div", { class: "box phrase" }, h("div", { class: "label", text: TH ? TH.phrase : "French for today" }),
     h("div", { class: "fr", text: w.french }), h("div", { class: "say", text: "Say it: " + w.say_it }), h("div", { class: "en", text: w.english })));
   var key = "challenge:" + p.id, done = !!store(key);
   var cb = h("input", { type: "checkbox", id: "chal" }); cb.checked = done;
@@ -238,6 +458,7 @@ function renderDays(p, now) {
   app.appendChild(h("div", { class: "dayhead" }, d.hero ? h("img", { src: d.hero, alt: "" }) : null,
     h("div", null, h("small", { text: d.dow + ", " + d.mon + " " + d.num }), h("h2", { text: d.title }))));
   if (d.summary) app.appendChild(h("p", { class: "lede", text: d.summary }));
+  if (TH) app.appendChild(quip(p.name + " says", TH.days[dates.indexOf(dayPick) % TH.days.length]));
   var isToday = d.date === now.date, nowIdx = -1;
   if (isToday) d.events.forEach(function (e, k) { var m = toMins(e.time); if (m != null && m <= now.mins) nowIdx = k; });
   d.events.forEach(function (e, k) { app.appendChild(evCard(e, p, isToday ? (k < nowIdx ? "past" : k === nowIdx ? "now" : "") : "")); });
@@ -256,10 +477,10 @@ function renderBingo(p) {
   function has(i) { return i === 12 || on.indexOf(i) >= 0; }
   function count() { return lines().filter(function (l) { return l.every(has); }).length; }
   var before = count();
-  var box = h("div", { class: "box" }, h("h2", { text: "Paris bingo" }),
+  var box = h("div", { class: "box" }, h("h2", { text: TH ? TH.bingo : "Paris bingo" }),
     h("p", { class: "w", text: "Tap a square when you do it. Five in a row wins bragging rights. Get the whole card and you're an honorary Parisian." }));
   var grid = h("div", { class: "grid" }, cells.map(function (txt, i) {
-    if (i === 12) return h("div", { class: "sq free", text: "Bonjour, Paris!" });
+    if (i === 12) return h("div", { class: "sq free", text: TH ? TH.free : "Bonjour, Paris!" });
     return h("button", { class: "sq" + (has(i) ? " on" : ""), "aria-pressed": String(has(i)), onclick: function () {
       var k = on.indexOf(i); if (k >= 0) on.splice(k, 1); else on.push(i);
       store(key, on); var after = count(); render(); if (after > before) { var b = document.querySelector(".bingo"); if (b) b.classList.add("show"); confetti(p.color); }
@@ -267,7 +488,7 @@ function renderBingo(p) {
   }));
   var got = on.length, rows = count();
   box.appendChild(grid);
-  box.appendChild(h("div", { class: "bingo", text: "BINGO!" }));
+  box.appendChild(h("div", { class: "bingo", text: TH ? TH.win : "BINGO!" }));
   box.appendChild(h("div", { class: "score", text: got + " of 24 squares · " + rows + (rows === 1 ? " bingo" : " bingos") + (got === 24 ? " · Honorary Parisian!" : "") }));
   app.appendChild(box);
 }
@@ -275,7 +496,8 @@ function renderBingo(p) {
 function confetti(color) {
   if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   var c = h("div", { class: "confetti" }), cols = [color, "#e0a21b", "#ffffff", "#1b3f8b", "#e8483b"];
-  for (var i = 0; i < 70; i++) c.appendChild(h("i", { style: "left:" + Math.random() * 100 + "%;background:" + cols[i % cols.length] + ";animation-delay:" + Math.random() * .6 + "s" }));
+  if (TH) { for (var j = 0; j < 36; j++) c.appendChild(h("i", { class: "emo", style: "left:" + Math.random() * 100 + "%;animation-delay:" + Math.random() * .6 + "s", text: TH.stickers[j % TH.stickers.length] })); }
+  else for (var i = 0; i < 70; i++) c.appendChild(h("i", { style: "left:" + Math.random() * 100 + "%;background:" + cols[i % cols.length] + ";animation-delay:" + Math.random() * .6 + "s" }));
   document.body.appendChild(c); setTimeout(function () { c.remove(); }, 3200);
 }
 
