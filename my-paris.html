@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My Paris</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Figtree:wght@400;600;700&family=Graduate&family=Russo+One&family=Pacifico&family=Permanent+Marker&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Figtree:wght@400;600;700&family=Anton&family=Russo+One&family=Pacifico&family=Permanent+Marker&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
 <style>
 :root{--me:#2f6fde;--paper:#fff7ee;--card:#fff;--ink:#1d2340;--muted:#5d6584;--line:#eadfce;--gold:#e0a21b;--ok:#17834c;
 --fun:"Baloo 2","Trebuchet MS",system-ui,sans-serif;--body:"Figtree",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color-scheme:light}
@@ -129,17 +129,24 @@ html[data-theme=madison] h1,html[data-theme=madison] h2,html[data-theme=madison]
 html[data-theme=madison] .box,html[data-theme=madison] .ev{border-style:dashed;border-color:#6d2a5c}
 html[data-theme=madison] .tag.b{background:#23302a;color:#8fe0b0}html[data-theme=madison] .tag.f{background:#33291a;color:#f0c870}
 
-/* Pearce: as American as apple pie */
-html[data-theme=pearce]{--me:#c8102e;--paper:#0b2a5b;--card:#fff;--ink:#14213d;--muted:#52607a;--line:#dfe3ec;--onpaper:#fff;--tabbg:#0b2a5b;--gold:#ffc72c;--fun:"Graduate","Rockwell",serif;color-scheme:light}
-html[data-theme=pearce] body{background:#0b2a5b url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120' fill='white'><text x='14' y='40' font-size='30' opacity='.3'>★</text><text x='74' y='100' font-size='30' opacity='.3'>★</text><text x='84' y='34' font-size='15' opacity='.22'>★</text><text x='24' y='96' font-size='15' opacity='.22'>★</text></svg>")}
-html[data-theme=pearce] .top{background:linear-gradient(180deg,#0b2a5b,#071b3d);border-radius:0;border-bottom:14px solid;border-image:repeating-linear-gradient(90deg,#c8102e 0 22px,#fff 22px 44px) 14}
-html[data-theme=pearce] .count div{background:#fff;border:2px solid #c8102e}
-html[data-theme=pearce] .count b{color:#c8102e}
-html[data-theme=pearce] .count small{color:#14213d}
-html[data-theme=pearce] h1,html[data-theme=pearce] h2,html[data-theme=pearce] .tabs button,html[data-theme=pearce] .label{text-transform:uppercase;font-weight:400}
-html[data-theme=pearce] .box{border:3px solid #c8102e;box-shadow:5px 5px 0 #fff}
-html[data-theme=pearce] .ev{border:3px solid #14213d}
-html[data-theme=pearce] .dayhead{border:3px solid #fff}
+/* Pearce: star of a teen comedy */
+html[data-theme=pearce]{--me:#e4002b;--paper:#ffd400;--card:#fff;--ink:#151515;--muted:#55524a;--line:#e6e0cf;--onpaper:#151515;--tabbg:#ffd400;--gold:#00b3ff;--fun:"Anton","Impact","Arial Narrow",sans-serif;color-scheme:light}
+html[data-theme=pearce] body{background:#ffd400 radial-gradient(rgba(0,0,0,.13) 2px,transparent 2.5px) 0 0/16px 16px}
+html[data-theme=pearce] .top{background:#151515;border-radius:0;border-bottom:10px solid #e4002b;transform:rotate(-1deg);margin-top:-8px;padding-top:56px}
+html[data-theme=pearce] .hi{color:#ffd400;letter-spacing:1px}
+html[data-theme=pearce] .count div{background:#ffd400;border-radius:4px}
+html[data-theme=pearce] .count b{color:#151515;font-weight:400}
+html[data-theme=pearce] .count small{color:#151515;font-weight:700}
+html[data-theme=pearce] h1,html[data-theme=pearce] h2,html[data-theme=pearce] .tabs button{text-transform:uppercase;font-weight:400;letter-spacing:.5px}
+html[data-theme=pearce] .label{text-transform:uppercase}
+html[data-theme=pearce] .tabs button{border:3px solid #151515;border-radius:6px;font-size:17px}
+html[data-theme=pearce] .tabs button[aria-pressed=true]{border-color:#151515}
+html[data-theme=pearce] .box{border:4px solid #151515;border-radius:6px;box-shadow:6px 6px 0 #151515}
+html[data-theme=pearce] .box:nth-of-type(odd){transform:rotate(-.6deg)}
+html[data-theme=pearce] .box:nth-of-type(even){transform:rotate(.5deg)}
+html[data-theme=pearce] .ev{border:3px solid #151515;border-radius:6px}
+html[data-theme=pearce] .dayhead{border:4px solid #151515;border-radius:6px}
+html[data-theme=pearce] .phrase .fr,html[data-theme=pearce] .seat .num,html[data-theme=pearce] .ev .t,html[data-theme=pearce] .score,html[data-theme=pearce] .bingo{font-weight:400}
 html[data-theme=pearce] .lede{font-weight:600}
 
 /* Harper: unicorns */
@@ -210,29 +217,30 @@ var THEMES = {
     mascot: '<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="66" r="38" fill="#f3e6dc"/><ellipse cx="80" cy="68" rx="8" ry="6" fill="#111"/><circle cx="80" cy="68" r="2.6" fill="#fff"/><path d="M82 77q5 9 0 13q-5-4 0-13z" fill="#5bc8ff"/><path d="M54 92q9-7 18 0" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round"/><path d="M18 70C10 30 40 8 66 12c26 3 42 24 38 52-8-16-18-24-28-28 4 14-4 36-20 44-14 2-22-8-26-22-4 6-8 8-12 12z" fill="#111"/><path d="M52 20c-8 14-12 30-10 48" fill="none" stroke="#e0218a" stroke-width="5" stroke-linecap="round"/><path d="M30 100h60" stroke="#111" stroke-width="7" stroke-linecap="round"/><circle cx="60" cy="100" r="4" fill="#e0218a"/></svg>'
   },
   pearce: {
-    badge: "🦅", hi: ["BONJOUR, Y'ALL!", "BONSOIR, Y'ALL!"],
-    sub: "Pearce: as American as apple pie. Now served in France, hold the ranch.",
-    count: "UNTIL THE EAGLE LEAVES TAMPA", tabs: ["HOME TEAM", "ROAD TRIP", "BINGO"],
-    yours: "Yours, big guy", mine: "PEARCE'S GREATEST HITS", seat: "Your seat (it's not a pickup truck)",
-    phrase: "French, y'all", next: "Next stop on the tour",
-    moodTitle: "AN AMERICAN IN PARIS",
-    moods: ["Bye bye, Miss American Pie. Took the Metro to the levee, but the levee was the Seine.",
-      "A Quarter Pounder with cheese is called a Royal Cheese here. Order it with confidence on Dec 23.",
-      "There is no ranch in France. Stay strong.",
-      "French fries are probably Belgian. Don't bring it up at dinner.",
-      "The Statue of Liberty was a gift from France. Say thank you at least once this week.",
-      "Free refills are not a thing here. Sip slowly, champ.",
-      "Football here means soccer. Yours is \"football américain,\" and nobody packed a ball.",
-      "Flex in the Hall of Mirrors. 357 mirrors. 357 angles."],
-    listTitle: "ALL-AMERICAN SCOUTING REPORT", list: [["Hometown", "Tampa, U.S.A."], ["French level", "\"Bonjour\" and pointing"],
-      ["Ranch packed", "Under review by Mom"], ["Favorite French food", "Fries"], ["Signature move", "\"Merci, y'all\""], ["Weakness", "Museums. Also bedtime."]],
-    days: ["Dress code: looks like a tourist, proud of it.", "Today's goal: one whole sentence in French. \"Un croissant, s'il vous plaît\" counts.",
-      "Bread before every meal. It's the American dream, but in France.", "Somebody film this for the highlight reel.",
-      "Today's opponent: stairs. So many stairs.", "It's \"mair-SEE,\" not \"mercy.\" You've got this.",
-      "This is the prom of vacations. Go big.", "Win the day. Then win dessert. Pie if they have it."],
-    bingo: "BINGO, U.S.A.", win: "U-S-A! U-S-A!", free: "FREE: LIBERTY",
-    footer: "Made in the U.S.A. Assembled in France.", stickers: ["🦅", "🥧", "🏈", "🍔", "⭐", "🎆", "🧢", "🌭"], tap: "⭐",
-    mascot: '<svg viewBox="0 0 120 120" aria-hidden="true"><path d="M40 20q-8-8 0-16M60 16q-8-8 0-16" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8"/><path d="M84 46V6" stroke="#8a6a2f" stroke-width="3" stroke-linecap="round"/><rect x="84" y="6" width="30" height="20" fill="#fff"/><path d="M84 8h30M84 14h30M84 20h30M84 25h30" stroke="#c8102e" stroke-width="3"/><rect x="84" y="6" width="13" height="11" fill="#12306b"/><path d="M14 74q4-44 46-44t46 44z" fill="#e2a85a" stroke="#9a5f1c" stroke-width="3" stroke-linejoin="round"/><path d="M34 44l14 28M54 34l8 38M76 36l-4 36M92 48l-12 24" stroke="#c07f2e" stroke-width="5" stroke-linecap="round" opacity=".55"/><path d="M8 72q6 9 13 0q6 9 13 0q6 9 13 0q6 9 13 0q6 9 13 0q6 9 13 0q6 9 13 0q6 9 13 0v6H8z" fill="#f2c57c" stroke="#9a5f1c" stroke-width="2.5" stroke-linejoin="round"/><path d="M12 80h96l-10 30H22z" fill="#c9ced8" stroke="#6b7280" stroke-width="3" stroke-linejoin="round"/><g fill="#111"><rect x="32" y="50" width="24" height="13" rx="5"/><rect x="64" y="50" width="24" height="13" rx="5"/><rect x="54" y="53" width="12" height="3"/></g><path d="M44 88q16 14 32 0z" fill="#fff" stroke="#111" stroke-width="3" stroke-linejoin="round"/></svg>'
+    badge: "😎", hi: ["SUP, PARIS. IT'S PEARCE.", "TONIGHT'S THE NIGHT, PEARCE."],
+    sub: "Pearce stars in the teen comedy nobody asked for. One guy. Ten days. Zero game in French.",
+    count: "UNTIL OPENING NIGHT. RATED PG-13.", tabs: ["THE DUDE", "THE PLOT", "BINGO"],
+    yours: "Your big scene", mine: "MY BIG SCENES", seat: "Your seat (back of the bus energy)",
+    phrase: "Pickup lines, but in French", next: "Next scene",
+    moodTitle: "THIS ONE TIME, IN PARIS...",
+    moods: ["This one time, in Paris, I said \"bonjour\" to a girl and she said it back. We're basically dating.",
+      "The plan: be cool. The backup plan: act like the plan was never to be cool.",
+      "My fake ID says I'm 25, I'm from Hawaii, and my whole name is just \"Pearce.\" Flawless.",
+      "Two sprays of body spray is plenty. I'm going with eleven.",
+      "Dad wants to have \"a talk\" on the plane. Row 48. No exits.",
+      "Mom is going to yell my full name in front of French people. I can feel it.",
+      "Voice status: holding steady. Do not test it by ordering a \"croissant.\"",
+      "Tonight's mission: sit at a café like I own the place. Order a hot chocolate."],
+    listTitle: "THE CAST", list: [["The hero", "Pearce (obviously)"], ["The wingman", "Royce. He's 11. It's not ideal."],
+      ["The cool older sister", "Madison, pretending not to know me"], ["The parents", "In every single scene"],
+      ["Game", "Still loading"], ["Rated", "PG-13 for extreme awkwardness"]],
+    days: ["Scene one: our hero wakes up at noon. Paris time.", "Today's montage: eating, walking, more eating.",
+      "Plot twist: the parents are in every scene.", "Slow-motion entrance required. Sunglasses encouraged.",
+      "This is the part of the movie where he tries the French accent.", "Nobody tell Mom about the thing. There is no thing. Yet.",
+      "Legendary night ahead. Curfew: whenever Dad says.", "Roll credits after dessert."],
+    bingo: "BINGO: THE MOVIE", win: "LEGENDARY!", free: "FREE: HIGH FIVE",
+    footer: "No parents were embarrassed in the making of this page. The kid, yes.", stickers: ["😎", "🧴", "🍕", "🎬", "💘", "🎉", "🍿", "🚗"], tap: "😎",
+    mascot: '<svg viewBox="0 0 120 120" aria-hidden="true"><path d="M22 58q-6-46 38-46t38 46q-8-20-20-24q-6 10-22 8t-22 2q-8 4-12 14z" fill="#5a3a1c"/><path d="M52 14q4-12 14-10q-6 4-4 12z" fill="#5a3a1c"/><circle cx="60" cy="66" r="36" fill="#f1c9a5"/><path d="M22 58q4-22 16-26q8 6 22 4t20-6q14 6 18 28q-6-14-16-18q-10 6-22 6t-24-4q-10 4-14 16z" fill="#5a3a1c"/><circle cx="46" cy="64" r="8" fill="#fff" stroke="#111" stroke-width="2"/><circle cx="74" cy="64" r="8" fill="#fff" stroke="#111" stroke-width="2"/><circle cx="48" cy="65" r="3.5" fill="#111"/><circle cx="76" cy="65" r="3.5" fill="#111"/><path d="M36 52l18-3" stroke="#3a2410" stroke-width="4" stroke-linecap="round"/><path d="M66 46l18 5" stroke="#3a2410" stroke-width="4" stroke-linecap="round"/><circle cx="34" cy="80" r="3.5" fill="#e4002b"/><circle cx="34" cy="80" r="1.2" fill="#fff"/><path d="M42 80q18 18 36 0z" fill="#fff" stroke="#111" stroke-width="3" stroke-linejoin="round"/><path d="M45 85h30" stroke="#8a8f98" stroke-width="2.5"/><path d="M51 82v6M57 82v6M63 82v6M69 82v6" stroke="#8a8f98" stroke-width="2.5"/><path d="M100 40q5 7 0 11q-5-4 0-11z" fill="#5bc8ff"/><path d="M28 108q32-14 64 0v12H28z" fill="#e4002b"/></svg>'
   },
   harper: {
     badge: "🦄", hi: ["Bonjour, Princess Sparklehooves!", "Bonsoir, Princess Sparklehooves!"],
