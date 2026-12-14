@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My Paris</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Figtree:wght@400;600;700&family=Graduate&family=Pacifico&family=Permanent+Marker&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Figtree:wght@400;600;700&family=Graduate&family=Russo+One&family=Pacifico&family=Permanent+Marker&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
 <style>
 :root{--me:#2f6fde;--paper:#fff7ee;--card:#fff;--ink:#1d2340;--muted:#5d6584;--line:#eadfce;--gold:#e0a21b;--ok:#17834c;
 --fun:"Baloo 2","Trebuchet MS",system-ui,sans-serif;--body:"Figtree",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color-scheme:light}
@@ -90,6 +90,8 @@ button{font:inherit;cursor:pointer}
 @keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
 footer{margin-top:30px;font-size:12px;color:var(--muted)}
 .links a{color:var(--me);font-weight:700}
+.links.full{display:flex;gap:10px;margin-top:18px}
+.links.full a{flex:1;text-align:center;text-decoration:none;border:2px solid currentColor;border-radius:14px;padding:10px 6px;font-size:15px}
 /* ---------- kid themes ---------- */
 body{overflow-x:hidden}
 .wrap{position:relative;z-index:1}
@@ -127,15 +129,17 @@ html[data-theme=madison] h1,html[data-theme=madison] h2,html[data-theme=madison]
 html[data-theme=madison] .box,html[data-theme=madison] .ev{border-style:dashed;border-color:#6d2a5c}
 html[data-theme=madison] .tag.b{background:#23302a;color:#8fe0b0}html[data-theme=madison] .tag.f{background:#33291a;color:#f0c870}
 
-/* Pearce: jock */
-html[data-theme=pearce]{--me:#c8102e;--paper:#176a35;--card:#fff;--ink:#14213d;--muted:#52607a;--line:#dfe3ec;--onpaper:#f1fff1;--tabbg:#176a35;--gold:#ffc72c;--fun:"Graduate","Rockwell",serif;color-scheme:light}
-html[data-theme=pearce] body{background:repeating-linear-gradient(180deg,transparent 0 118px,rgba(255,255,255,.4) 118px 122px),repeating-linear-gradient(180deg,#176a35 0 60px,#1c7a3e 60px 120px)}
-html[data-theme=pearce] .top{background:#101010;border:5px solid #ffc72c;border-top:0}
-html[data-theme=pearce] .count div{background:#000;border:2px solid #333}
-html[data-theme=pearce] .count b{color:#ffc72c;font-family:"Courier New",monospace}
+/* Pearce: as American as apple pie */
+html[data-theme=pearce]{--me:#c8102e;--paper:#0b2a5b;--card:#fff;--ink:#14213d;--muted:#52607a;--line:#dfe3ec;--onpaper:#fff;--tabbg:#0b2a5b;--gold:#ffc72c;--fun:"Graduate","Rockwell",serif;color-scheme:light}
+html[data-theme=pearce] body{background:#0b2a5b url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120' fill='white'><text x='14' y='40' font-size='30' opacity='.3'>★</text><text x='74' y='100' font-size='30' opacity='.3'>★</text><text x='84' y='34' font-size='15' opacity='.22'>★</text><text x='24' y='96' font-size='15' opacity='.22'>★</text></svg>")}
+html[data-theme=pearce] .top{background:linear-gradient(180deg,#0b2a5b,#071b3d);border-radius:0;border-bottom:14px solid;border-image:repeating-linear-gradient(90deg,#c8102e 0 22px,#fff 22px 44px) 14}
+html[data-theme=pearce] .count div{background:#fff;border:2px solid #c8102e}
+html[data-theme=pearce] .count b{color:#c8102e}
+html[data-theme=pearce] .count small{color:#14213d}
 html[data-theme=pearce] h1,html[data-theme=pearce] h2,html[data-theme=pearce] .tabs button,html[data-theme=pearce] .label{text-transform:uppercase;font-weight:400}
-html[data-theme=pearce] .box{border:3px solid #14213d;box-shadow:5px 5px 0 #ffc72c}
+html[data-theme=pearce] .box{border:3px solid #c8102e;box-shadow:5px 5px 0 #fff}
 html[data-theme=pearce] .ev{border:3px solid #14213d}
+html[data-theme=pearce] .dayhead{border:3px solid #fff}
 html[data-theme=pearce] .lede{font-weight:600}
 
 /* Harper: unicorns */
@@ -148,16 +152,21 @@ html[data-theme=harper] h1,html[data-theme=harper] h2,html[data-theme=harper] .t
 html[data-theme=harper] .box,html[data-theme=harper] .ev{border-color:#f0b6ea;box-shadow:0 4px 0 #f0b6ea}
 html[data-theme=harper] .sq.on{background:linear-gradient(135deg,#ff8fcf,#b48bff)}
 
-/* Royce: the boss with the big brain */
-html[data-theme=royce]{--me:#12306b;--paper:#0e1930;--card:#fbf7ea;--ink:#16213a;--muted:#5a6276;--line:#d9cfae;--onpaper:#eadfbd;--tabbg:#0e1930;--gold:#c9a227;--fun:"Playfair Display",Georgia,serif;color-scheme:light}
-html[data-theme=royce] body{background:#0e1930 repeating-linear-gradient(90deg,transparent 0 22px,rgba(201,162,39,.25) 22px 23px)}
-html[data-theme=royce] .top{background:linear-gradient(180deg,#17306a,#0b1630);border:4px double #c9a227;border-top:0}
-html[data-theme=royce] .box,html[data-theme=royce] .ev{border:1px solid #d9cfae;border-radius:6px;box-shadow:0 4px 0 #c9a227}
-html[data-theme=royce] .label{letter-spacing:2px}
-html[data-theme=royce] .tabs button{border-radius:6px}
-html[data-theme=royce] .tabs button[aria-pressed=true],html[data-theme=royce] .chips button[aria-pressed=true]{background:#c9a227;border-color:#c9a227;color:#16213a}
-html[data-theme=royce] .chips button[aria-pressed=true] small{color:#16213a}
-html[data-theme=royce] .dayhead{border-radius:6px;border:2px solid #c9a227}
+/* Royce: sixth grade quest log */
+html[data-theme=royce]{--me:#b39dff;--paper:#0b0d1a;--card:#171b30;--ink:#eef0ff;--muted:#a3a9c9;--line:#343a66;--onpaper:#c9cdea;--tabbg:#0b0d1a;--gold:#39e75f;--fun:"Russo One","Trebuchet MS",sans-serif;color-scheme:dark}
+html[data-theme=royce] body{background:#0b0d1a url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><text x='10' y='40' font-size='24' opacity='.22'>💀</text><text x='96' y='72' font-size='22' opacity='.22'>🎮</text><text x='30' y='124' font-size='22' opacity='.2'>🍜</text><text x='112' y='146' font-size='20' opacity='.2'>🎢</text><text x='74' y='24' font-size='14' opacity='.22'>👾</text></svg>")}
+html[data-theme=royce] .top{background:linear-gradient(160deg,#3a1d8a,#0b0d1a 75%);border-radius:0;border-bottom:4px solid #39e75f;color:#fff}
+html[data-theme=royce] .count div{background:#000;border:2px solid #39e75f}
+html[data-theme=royce] .count b{color:#39e75f}
+html[data-theme=royce] .box,html[data-theme=royce] .ev{border:2px solid #343a66;border-radius:8px;box-shadow:4px 4px 0 #5b3fd6}
+html[data-theme=royce] h1,html[data-theme=royce] h2,html[data-theme=royce] .tabs button{font-weight:400}
+html[data-theme=royce] .label{letter-spacing:2px;color:#39e75f}
+html[data-theme=royce] .tabs button{border-radius:8px}
+html[data-theme=royce] .tabs button[aria-pressed=true],html[data-theme=royce] .chips button[aria-pressed=true],html[data-theme=royce] .tag.y,html[data-theme=royce] .sq.on{background:#b39dff;border-color:#b39dff;color:#120f24}
+html[data-theme=royce] .chips button[aria-pressed=true] small{color:#120f24}
+html[data-theme=royce] .dayhead{border-radius:8px;border:2px solid #39e75f;background:#24155c;color:#fff}
+html[data-theme=royce] .sq.free{color:#06240f}
+html[data-theme=royce] .tag.b{background:#17332a;color:#8fe0b0}html[data-theme=royce] .tag.f{background:#33291a;color:#f0c870}
 
 /* Mom: monogram everything */
 html[data-theme=sarah]{--me:#6b4226;--paper:#4a2c1a;--card:#fbf4e6;--ink:#33200f;--muted:#7a6248;--line:#dcc79e;--onpaper:#ecd9ad;--tabbg:#4a2c1a;--gold:#c9a66b;--fun:"Playfair Display",Georgia,serif;color-scheme:light}
@@ -177,7 +186,7 @@ var ICONS = {"plane": "<path d=\"M2.5 13.5 21 6l-2.6 4.2L10 14l-1 5-2-.3.2-4.2-4
 var app = document.getElementById("app");
 var qs = new URLSearchParams(location.search);
 
-/* One theme per kid. Mom and Dad get the plain page. */
+/* One theme per person. Dad gets the plain page. */
 var THEMES = {
   madison: {
     badge: "🖤", hi: ["bonjour, i guess.", "bonsoir. it's dark, like my soul."],
@@ -201,24 +210,29 @@ var THEMES = {
     mascot: '<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="66" r="38" fill="#f3e6dc"/><ellipse cx="80" cy="68" rx="8" ry="6" fill="#111"/><circle cx="80" cy="68" r="2.6" fill="#fff"/><path d="M82 77q5 9 0 13q-5-4 0-13z" fill="#5bc8ff"/><path d="M54 92q9-7 18 0" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round"/><path d="M18 70C10 30 40 8 66 12c26 3 42 24 38 52-8-16-18-24-28-28 4 14-4 36-20 44-14 2-22-8-26-22-4 6-8 8-12 12z" fill="#111"/><path d="M52 20c-8 14-12 30-10 48" fill="none" stroke="#e0218a" stroke-width="5" stroke-linecap="round"/><path d="M30 100h60" stroke="#111" stroke-width="7" stroke-linecap="round"/><circle cx="60" cy="100" r="4" fill="#e0218a"/></svg>'
   },
   pearce: {
-    badge: "💪", hi: ["LET'S GOOO, PEARCE!!!", "BIG NIGHT, BIG GUY!!!"],
-    sub: "Varsity captain of Team Croissant. Never skips bread day.",
-    count: "UNTIL KICKOFF IN TAMPA", tabs: ["MVP", "GAME DAYS", "BINGO BOWL"],
-    yours: "Your play, champ", mine: "THE PLAYBOOK", seat: "Your spot on the bench",
-    phrase: "Trash talk, but in French", next: "Next play",
-    moodTitle: "COACH SAYS",
-    moods: ["Versailles is 8 kilometers of walking. That's leg day, bro.", "The Louvre has 35,000 works of art. We're doing a speed run.",
-      "Stretch before the Metro stairs. Nobody pulls a hammy on my watch.", "A baguette is just a protein bar that believes in itself.",
-      "Flex in the Hall of Mirrors. 357 mirrors. 357 angles.", "No days off. Except the ten days we're taking off.",
-      "Carry Mom's suitcase up the stairs. Three sets. No spotter."],
-    listTitle: "SCOUTING REPORT", list: [["Position", "Starting snack back"], ["Bench press", "One suitcase (Mom's)"],
-      ["Dash to the bakery", "4.3 seconds"], ["Protein today", "0 g. Croissants are carbs, bro."], ["Hydration", "Orangina counts"], ["Weakness", "Museums. Also bedtime."]],
-    days: ["Game plan: eat, flex, repeat.", "Pregame meal: one croissant. Fine, three.", "Today's opponent: stairs. So many stairs.",
-      "Leave it all on the field. The field is France.", "Halftime snack is not optional.", "Somebody film this for the highlight reel.",
-      "Two-a-days: lunch and second lunch.", "Win the day. Then win dessert."],
-    bingo: "BINGO BOWL", win: "TOUCHDOWN!", free: "FREE: FLEX",
-    footer: "Sponsored by carbs.", stickers: ["🏈", "💪", "🏆", "🥇", "🏀", "👟", "🧃", "🔥"], tap: "💪",
-    mascot: '<svg viewBox="0 0 120 120" aria-hidden="true"><path d="M26 50q2-38 34-38t34 38z" fill="#6b4423"/><circle cx="60" cy="64" r="35" fill="#f1c9a5"/><rect x="24" y="40" width="72" height="14" rx="5" fill="#c8102e"/><rect x="24" y="45" width="72" height="4" fill="#fff"/><circle cx="46" cy="64" r="4" fill="#111"/><circle cx="74" cy="64" r="4" fill="#111"/><rect x="38" y="71" width="16" height="5" rx="2" fill="#111"/><rect x="66" y="71" width="16" height="5" rx="2" fill="#111"/><path d="M42 82q18 20 36 0z" fill="#fff" stroke="#111" stroke-width="3" stroke-linejoin="round"/><path d="M98 46q4 6 0 9q-4-3 0-9z" fill="#5bc8ff"/><path d="M106 60q4 6 0 9q-4-3 0-9z" fill="#5bc8ff"/><text x="0" y="116" font-size="30">💪</text><text x="86" y="116" font-size="28">🏆</text></svg>'
+    badge: "🦅", hi: ["BONJOUR, Y'ALL!", "BONSOIR, Y'ALL!"],
+    sub: "Pearce: as American as apple pie. Now served in France, hold the ranch.",
+    count: "UNTIL THE EAGLE LEAVES TAMPA", tabs: ["HOME TEAM", "ROAD TRIP", "BINGO"],
+    yours: "Yours, big guy", mine: "PEARCE'S GREATEST HITS", seat: "Your seat (it's not a pickup truck)",
+    phrase: "French, y'all", next: "Next stop on the tour",
+    moodTitle: "AN AMERICAN IN PARIS",
+    moods: ["Bye bye, Miss American Pie. Took the Metro to the levee, but the levee was the Seine.",
+      "A Quarter Pounder with cheese is called a Royal Cheese here. Order it with confidence on Dec 23.",
+      "There is no ranch in France. Stay strong.",
+      "French fries are probably Belgian. Don't bring it up at dinner.",
+      "The Statue of Liberty was a gift from France. Say thank you at least once this week.",
+      "Free refills are not a thing here. Sip slowly, champ.",
+      "Football here means soccer. Yours is \"football américain,\" and nobody packed a ball.",
+      "Flex in the Hall of Mirrors. 357 mirrors. 357 angles."],
+    listTitle: "ALL-AMERICAN SCOUTING REPORT", list: [["Hometown", "Tampa, U.S.A."], ["French level", "\"Bonjour\" and pointing"],
+      ["Ranch packed", "Under review by Mom"], ["Favorite French food", "Fries"], ["Signature move", "\"Merci, y'all\""], ["Weakness", "Museums. Also bedtime."]],
+    days: ["Dress code: looks like a tourist, proud of it.", "Today's goal: one whole sentence in French. \"Un croissant, s'il vous plaît\" counts.",
+      "Bread before every meal. It's the American dream, but in France.", "Somebody film this for the highlight reel.",
+      "Today's opponent: stairs. So many stairs.", "It's \"mair-SEE,\" not \"mercy.\" You've got this.",
+      "This is the prom of vacations. Go big.", "Win the day. Then win dessert. Pie if they have it."],
+    bingo: "BINGO, U.S.A.", win: "U-S-A! U-S-A!", free: "FREE: LIBERTY",
+    footer: "Made in the U.S.A. Assembled in France.", stickers: ["🦅", "🥧", "🏈", "🍔", "⭐", "🎆", "🧢", "🌭"], tap: "⭐",
+    mascot: '<svg viewBox="0 0 120 120" aria-hidden="true"><path d="M40 20q-8-8 0-16M60 16q-8-8 0-16" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8"/><path d="M84 46V6" stroke="#8a6a2f" stroke-width="3" stroke-linecap="round"/><rect x="84" y="6" width="30" height="20" fill="#fff"/><path d="M84 8h30M84 14h30M84 20h30M84 25h30" stroke="#c8102e" stroke-width="3"/><rect x="84" y="6" width="13" height="11" fill="#12306b"/><path d="M14 74q4-44 46-44t46 44z" fill="#e2a85a" stroke="#9a5f1c" stroke-width="3" stroke-linejoin="round"/><path d="M34 44l14 28M54 34l8 38M76 36l-4 36M92 48l-12 24" stroke="#c07f2e" stroke-width="5" stroke-linecap="round" opacity=".55"/><path d="M8 72q6 9 13 0q6 9 13 0q6 9 13 0q6 9 13 0q6 9 13 0q6 9 13 0q6 9 13 0q6 9 13 0v6H8z" fill="#f2c57c" stroke="#9a5f1c" stroke-width="2.5" stroke-linejoin="round"/><path d="M12 80h96l-10 30H22z" fill="#c9ced8" stroke="#6b7280" stroke-width="3" stroke-linejoin="round"/><g fill="#111"><rect x="32" y="50" width="24" height="13" rx="5"/><rect x="64" y="50" width="24" height="13" rx="5"/><rect x="54" y="53" width="12" height="3"/></g><path d="M44 88q16 14 32 0z" fill="#fff" stroke="#111" stroke-width="3" stroke-linejoin="round"/></svg>'
   },
   harper: {
     badge: "🦄", hi: ["Bonjour, Princess Sparklehooves!", "Bonsoir, Princess Sparklehooves!"],
@@ -240,28 +254,29 @@ var THEMES = {
     mascot: '<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="34" cy="46" r="11" fill="#ff8fcf"/><circle cx="24" cy="62" r="11" fill="#b48bff"/><circle cx="22" cy="80" r="10" fill="#6fd3ff"/><circle cx="28" cy="96" r="8" fill="#8be28b"/><path d="M38 50l-8-22 20 12z" fill="#fff" stroke="#e3b5ef" stroke-width="2"/><path d="M82 50l8-22-20 12z" fill="#fff" stroke="#e3b5ef" stroke-width="2"/><path d="M60 4l11 38H49z" fill="#ffd76a" stroke="#e0a21b" stroke-width="2" stroke-linejoin="round"/><path d="M55 22l11 5M52 32l16 6" stroke="#e0a21b" stroke-width="2"/><ellipse cx="60" cy="74" rx="35" ry="33" fill="#fff" stroke="#e3b5ef" stroke-width="2"/><path d="M42 72q6-8 12 0M66 72q6-8 12 0" fill="none" stroke="#4a2a66" stroke-width="3" stroke-linecap="round"/><path d="M41 69l-4-4M79 69l4-4" stroke="#4a2a66" stroke-width="2" stroke-linecap="round"/><circle cx="38" cy="86" r="7" fill="#ffb3d1" opacity=".75"/><circle cx="82" cy="86" r="7" fill="#ffb3d1" opacity=".75"/><path d="M51 90q9 9 18 0" fill="none" stroke="#4a2a66" stroke-width="3" stroke-linecap="round"/><text x="88" y="30" font-size="18">✨</text></svg>'
   },
   royce: {
-    badge: "🧠", hi: ["Good morning, Mr. Karriker. Sir.", "Working late again, Mr. Karriker?"],
-    sub: "Royce Karriker, Chief Executive Officer of Being Right. Brain size: extra large. Nap time: declined.",
-    count: "until the company jet leaves Tampa", tabs: ["My office", "Agenda", "KPI bingo"],
-    yours: "Action item: yours, boss", mine: "Deals I closed", seat: "Your corner office in the sky",
-    phrase: "Business French for today", next: "Next on my calendar",
-    moodTitle: "Memo from the big brain",
-    moods: ["Big brain fact: the Eiffel Tower gets about 15 centimeters taller in summer, when the iron heats up. I already knew that.",
-      "Big brain fact: the Mona Lisa is only 77 by 53 centimeters. I have requested a bigger one.",
-      "Big brain fact: the Catacombs hold about six million Parisians. None of them report to me yet.",
-      "Big brain fact: the Hall of Mirrors has 357 mirrors. I look sharp in all of them.",
-      "Memo to staff: the bottle on my desk is chocolate milk. It is for business.",
-      "Per my last email: the ramen crawl was my idea. You're welcome.",
-      "Quarterly goal: be right about everything. Status: ahead of schedule."],
-    listTitle: "Quarterly report", list: [["Croissants acquired", "Up 300%"], ["Bedtime", "Under negotiation"],
-      ["Times I was right", "All of them"], ["Direct reports", "Madison, Pearce, Harper (they don't know yet)"], ["Brain", "Too big for the hat"]],
-    days: ["Executive summary: pastries up, bedtime down. Strong quarter.", "Agenda approved by the big brain.",
-      "I have a 9:00 with a pastry. Hold my calls.", "Let's circle back after snack time.",
-      "Org chart: Mom has the tickets, Dad has the bags, I have the ideas.", "This meeting could have been a croissant.",
-      "Reminder: I am the boss of this operation.", "Action items: see everything, know everything, be right."],
-    bingo: "KPI bingo", win: "PROMOTED!", free: "Free: nap (declined)",
-    footer: "Approved by the office of the CEO.", stickers: ["🧠", "💼", "🍼", "📈", "👔", "☕", "📎", "💡"], tap: "💡",
-    mascot: '<svg viewBox="0 0 120 120" aria-hidden="true"><path d="M14 120q4-30 46-30t46 30z" fill="#12306b"/><path d="M46 92l14 12 14-12-14-6z" fill="#fff"/><path d="M60 98l-6 7 6 15 6-15z" fill="#c8102e"/><g fill="#ff9fb6" stroke="#d9607f" stroke-width="2"><circle cx="38" cy="34" r="20"/><circle cx="70" cy="28" r="24"/><circle cx="92" cy="48" r="17"/><circle cx="26" cy="56" r="16"/><circle cx="60" cy="56" r="28"/></g><path d="M34 26q8-8 14 2M64 14q10 0 12 10M84 42q8 2 6 12M22 54q6-6 12 0M52 34q8 6 16 0" fill="none" stroke="#d9607f" stroke-width="2.5" stroke-linecap="round"/><g fill="#fff" stroke="#16213a" stroke-width="3"><circle cx="48" cy="58" r="10"/><circle cx="74" cy="58" r="10"/></g><path d="M58 58h6" stroke="#16213a" stroke-width="3"/><circle cx="48" cy="58" r="3" fill="#16213a"/><circle cx="74" cy="58" r="3" fill="#16213a"/><circle cx="61" cy="78" r="8" fill="#ffd76a" stroke="#b8860b" stroke-width="2"/><circle cx="61" cy="78" r="3" fill="#fff" stroke="#b8860b" stroke-width="1.5"/></svg>'
+    badge: "🎮", hi: ["Player 1: Royce. Press start.", "Night mode unlocked, Royce."],
+    sub: "Sixth grade legend. Mission: Paris. Skulls, gargoyles, coasters and ramen.",
+    count: "until the Paris level loads", tabs: ["Base", "Levels", "Quest bingo"],
+    yours: "Your quest", mine: "My main quests", seat: "Your spawn point",
+    phrase: "Cheat code: French", next: "Next quest",
+    moodTitle: "Paris, but the cool parts",
+    moods: ["The Catacombs hold the bones of about six million people, 131 steps underground. The walls are stacked skulls.",
+      "The Eiffel Tower grows about 15 centimeters in summer when the iron heats up. After dark, 20,000 bulbs make it sparkle for five minutes every hour.",
+      "There's a real water tank hidden under the opera house, and Paris firefighters practice diving in it. That's where the Phantom story comes from.",
+      "The Louvre used to be a castle. The old fortress walls and moat are still in the basement, and the Egyptian rooms have a real mummy.",
+      "The Mona Lisa is the size of a pizza box and lives behind bulletproof glass. She was stolen in 1911 and stayed missing for two years.",
+      "Dec 23 is a whole theme park. Strategy: biggest coaster first, before the lines get long.",
+      "The king at Versailles made people watch him wake up every morning. The Hall of Mirrors has 357 mirrors. Weird flex.",
+      "Ramen crawl rule: slurping is polite. Your idea, your rules."],
+    listTitle: "Player stats", list: [["Level", "11"], ["XP", "Sixth grade, maxed out"],
+      ["Favorite loot", "Ramen"], ["Boss fights", "Six million skeletons"], ["Stamina", "Unlimited until 9 PM"], ["Weakness", "Shopping levels"]],
+    days: ["Level loading. Bring snacks.", "Side quest: find the weirdest gargoyle you can.",
+      "Achievement unlocked: ate something you can't pronounce.", "Boss fight today: the stairs.",
+      "Speed run tip: walk fast past the shops or Mom will stop.", "Loot check: who has the pastries?",
+      "New area discovered. Explore everything.", "Save your game: take a photo of the coolest thing today."],
+    bingo: "Quest bingo", win: "LEVEL UP!", free: "Free: extra life",
+    footer: "No skeletons were harmed in the making of this page.", stickers: ["💀", "🎮", "🍜", "🎢", "🗼", "👾", "⚔️", "🏆"], tap: "💥",
+    mascot: '<svg viewBox="0 0 120 120" aria-hidden="true"><path d="M20 62q0-48 40-48t40 48" fill="none" stroke="#39e75f" stroke-width="7" stroke-linecap="round"/><path d="M26 58q0-36 34-36t34 36q0 18-12 26v14H38V84Q26 76 26 58z" fill="#f4f1e6" stroke="#16213a" stroke-width="3" stroke-linejoin="round"/><ellipse cx="46" cy="60" rx="10" ry="12" fill="#16213a"/><ellipse cx="74" cy="60" rx="10" ry="12" fill="#16213a"/><circle cx="48" cy="57" r="3" fill="#39e75f"/><circle cx="76" cy="57" r="3" fill="#39e75f"/><path d="M60 70l-5 10h10z" fill="#16213a"/><path d="M46 88v10M55 88v10M65 88v10M74 88v10" stroke="#16213a" stroke-width="3"/><rect x="10" y="52" width="16" height="28" rx="7" fill="#39e75f" stroke="#16213a" stroke-width="3"/><rect x="94" y="52" width="16" height="28" rx="7" fill="#39e75f" stroke="#16213a" stroke-width="3"/><path d="M18 80q0 24 30 22" fill="none" stroke="#39e75f" stroke-width="4" stroke-linecap="round"/><circle cx="50" cy="102" r="5" fill="#b39dff" stroke="#16213a" stroke-width="2"/></svg>'
   },
   sarah: {
     badge: "👜", hi: ["Bonjour, Madame Vuitton.", "Bonsoir, Madame Vuitton."],
@@ -352,12 +367,17 @@ function render() {
   if (tab === "bingo") renderBingo(p);
   if (TH) app.appendChild(strip(3));
   app.appendChild(h("footer", null, TH ? h("p", { text: TH.footer }) : null,
-    h("p", { class: "links" }, "Grown-up version: ", h("a", { href: "./" }, "the full trip page"), " · ", h("a", { href: "timeline.html" }, "timeline"))));
+    fullLinks()));
   if (TH) decorate();
+}
+
+function fullLinks() {
+  return h("p", { class: "links full" }, h("a", { href: "trip.html" }, "The full trip page"), h("a", { href: "timeline.html" }, "Timeline"));
 }
 
 function renderPicker() {
   document.documentElement.style.setProperty("--me", "#2f6fde");
+  setTimeout(function () { var pk = document.querySelector(".pick"); if (pk) pk.appendChild(fullLinks()); }, 0);
   app.appendChild(h("div", { class: "pick" },
     h("h1", { text: "Who's looking?" }),
     h("p", { text: "Tap your name. Your phone will remember you." }),
